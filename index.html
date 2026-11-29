@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Juggernaut">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Juggernaut v18 — 18.5.4</title>
+<title>Juggernaut v18 — 18.5.5</title>
 <style>
 /* Juggernaut v15.0.0 visual system. See DESIGN.md. Manual Hallmark adaptation (app screens, bounded redesign); sloplint not run. */
 /* v17.1 (H3): Montserrat (latin, variable weight; SIL Open Font License) embedded, so start-up asks no other host for anything. */
@@ -4221,6 +4221,34 @@ html[data-theme="light"] .v1853-bar i.lift,html[data-theme="light"] .v1853-leg i
 .v1854-r.on{color:var(--text)}
 .v1854-r.on b{font-weight:800;color:var(--text)}
 .v1854-r b.wait{font-weight:600;color:var(--muted)}
+/* 18.5.5: the 3-2-1 before a workout, and the audio-cue row in Settings */
+.v1855-count{position:fixed;inset:0;z-index:96;display:grid;place-items:center;padding:20px;background:var(--scrim);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;transition:opacity var(--dur-2) var(--ease)}
+body.performance-mode .v1855-count{backdrop-filter:none;-webkit-backdrop-filter:none}
+.v1855-count.show{opacity:1}
+.v1855-count[hidden]{display:none}
+.v1855-count-card{box-sizing:border-box;width:min(100%,360px);padding:26px 20px 20px;border-radius:var(--r-lg);border:1px solid var(--line2);background:var(--panel);box-shadow:var(--shadow);text-align:center}
+.v1855-count-h{margin:0;font-size:15px;line-height:20px;font-weight:700;color:var(--text2)}
+.v1855-count-n{margin:10px 0 6px;font-family:var(--font);font-size:104px;line-height:1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--text)}
+.v1855-count-n.go{color:var(--accent)}
+.v1855-count-s{margin:0 0 16px;font-size:13px;line-height:18px;font-weight:500;color:var(--muted)}
+.v1855-count-skip{min-height:48px;min-width:168px;padding:0 20px}
+.v1855-load{margin:14px 0 4px;padding:14px;border-radius:var(--r);background:var(--panel2);text-align:left}
+.v1855-load[hidden]{display:none}
+.v1855-load-k{font-size:13px;line-height:18px;font-weight:600;color:var(--muted)}
+.v1855-load-w{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+.v1855-load-w b{font-family:var(--mono);font-size:40px;line-height:46px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--text)}
+.v1855-load-w span{font-size:16px;line-height:22px;color:var(--text2)}
+.v1855-load-p{font-size:13px;line-height:18px;font-family:var(--mono);color:var(--text2)}
+.v1855-count.load .v1855-load{margin-bottom:14px}
+.v1855-count-go{display:block;width:100%;min-height:52px}
+.v1855-count-later{display:block;min-height:44px;margin:6px auto 0;padding:0 18px;border:none;background:none;font-weight:700;color:var(--text2)}
+.v1855-count.load .v1855-count-n,.v1855-count.load .v1855-count-skip{display:none}
+.v1855-count:not(.load) .v1855-count-go,.v1855-count:not(.load) .v1855-count-later{display:none}
+@keyframes v1855Pop{0%{transform:scale(1.16);opacity:.4}28%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:no-preference){ .v1855-pop{animation:v1855Pop .9s var(--ease) both} }
+.v1855-cue{padding:0 0 14px}
+.v1855-cue .sg-note{margin:0 0 10px}
+.v1855-cue .btn-s{min-height:44px;padding:0 18px;white-space:nowrap}
 
 </style>
 </head>
@@ -4864,8 +4892,12 @@ html[data-theme="light"] .v1853-bar i.lift,html[data-theme="light"] .v1853-leg i
             <div style="margin-top:8px">
               <label class="check">
                 <input id="uiSound" type="checkbox">
-                <span style="font-size:13px">Sound cue when rest timer finishes</span>
+                <span style="font-size:13px">Audio cues: 3-2-1 to start, 10 seconds of rest left, rest over</span>
               </label>
+              <div class="v1855-cue">
+                <p class="sg-note">Beeps play over your music. On iPhone, silent mode mutes them, and they only play while the app is on screen.</p>
+                <button type="button" id="v1855Test" class="btn-s">Play the cues</button>
+              </div>
             </div>
             <div class="v183-theme-row">
               <label>Appearance (Gym Daylight / Dark)</label>
@@ -5118,7 +5150,20 @@ html[data-theme="light"] .v1853-bar i.lift,html[data-theme="light"] .v1853-leg i
 
   <!-- WHAT CHANGED: one closed row (18.1). The note for each version is unchanged inside it. -->
   <details id="guide-changes" class="g181-changes">
-  <summary><span class="g181-sum-t">What changed</span><span class="g181-sum-s">v18.5.4 back to 2.0</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+  <summary><span class="g181-sum-t">What changed</span><span class="g181-sum-s">v18.5.5 back to 2.0</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+
+  <details class="g181-ch">
+  <summary><h2 id="guide-v1855">v18.5.5</h2><span class="g181-gist">Audio cues for the workout</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+  <div class="section">
+    <p>One switch turns them on: Settings → UI &amp; Performance → <strong>Audio cues</strong>, then Save All Settings. It is the switch that said “Sound cue when rest timer finishes”, so if that was on, the new cues are on too. Nothing new is saved, and the weights, the program and what goes to Hermes are unchanged.</p>
+    <ul style="margin-left:18px;line-height:1.6">
+      <li><strong>Start.</strong> After the check-in, a screen shows what to load for your first set: the first warm-up set, or the first set when the warm-up is off or on a deload week, with its plates. Nothing is timed yet. Load the bar and tap Start the countdown: 3-2-1 with a beep on each number and a longer beep at Go, then the warm-up. The session clock starts at Go. Start now skips the rest of the countdown; Not now goes back without starting the workout. A workout you resume does not count down.</li>
+      <li><strong>Rest.</strong> Two short beeps with 10 seconds left, a beep at 3, 2 and 1, and a longer beep at zero. They play whether the rest sheet is open or closed to the header. Making the rest longer with +10s brings the 10-second beeps back; jumping past 10 with −10s skips them.</li>
+      <li><strong>Play the cues.</strong> The button under the switch plays the sounds, so you can set the volume before a workout.</li>
+      <li><strong>On iPhone.</strong> The beeps play over your music. Silent mode mutes them, and nothing plays while the app is not on screen, so keep “Keep screen awake during a workout” on.</li>
+    </ul>
+  </div>
+  </details>
 
   <details class="g181-ch">
   <summary><h2 id="guide-v1854">v18.5.4</h2><span class="g181-gist">Your pace beside typical session pace</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -6081,7 +6126,7 @@ html[data-theme="light"] .v1853-bar i.lift,html[data-theme="light"] .v1853-leg i
   //   D13    an AMRAP entry more than 8 reps over its target is confirmed before it is logged.
   //   D14    after a TM cut, another cut for that lift needs a new workout of it that still shows fatigue;
   //          the per-lift gate (lifts[id].tmCutGate) outlives the 50-entry action log, reloads and export/import.
-  const APP_VERSION = '18.5.4';   // also names the export file, the service-worker cache and packets' meta.appVersion
+  const APP_VERSION = '18.5.5';   // also names the export file, the service-worker cache and packets' meta.appVersion
                                   // (14.0.1 and 14.0.2 = 14.0 with the corrections from Hermes's audit and re-audit of
                                   // 2026-10-16; 14.0 and 14.0.1 were never published)
   // v12: longitudinal coaching tunables
@@ -11119,9 +11164,10 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
   }
   function tickRestMiniBadge(){
     if (!restTimer.endAt){ stopRestMiniBadge(); return; }
+    v1855RestCues((restTimer.endAt - Date.now()) / 1000);   // 18.5.5: 10 seconds left and 3-2-1, as the open sheet gives them
     const rem = Math.max(0, Math.ceil((restTimer.endAt - Date.now()) / 1000));
     el.badgeRestMini.textContent = 'Rest ' + formatDuration(rem);
-    if (rem <= 0){ restTimer.endAt = null; stopRestMiniBadge(); toast('Rest done!', 'g'); }   // v17.1 (M9): the timer is finished, so later redraws do not announce it again
+    if (rem <= 0){ restTimer.endAt = null; stopRestMiniBadge(); toast('Rest done!', 'g'); beep(); haptic([120, 60, 120]); }   // 18.5.5: the beep and buzz the open sheet gives   // v17.1 (M9): the timer is finished, so later redraws do not announce it again
   }
 
   /* ═══ VIEWS ═══ */
@@ -15478,6 +15524,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     if (_startingSession) return;
     _startingSession = true;
     try {
+    ensureAudio();   // 18.5.5: allow sound on this tap, for the countdown that follows the check-in
     const liftId = selectedLiftId();
     const micro = currentMicrocycle();
     const tl = buildTimeline();
@@ -15522,6 +15569,12 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
       if (!readinessResult.skipped){
         await maybeOfferFireDayExtension(session, readinessResult.score);
       }
+    }
+    // 18.5.5: with audio cues on, a 3-2-1 countdown; the session clock starts at Go (without them, at the Start tap)
+    if (state.settings.ui?.sound){
+      const at = await v1855Countdown(session);   // first the bar: what to load, then 3-2-1-Go
+      if (!at){ el.badgeFatigue.style.display = 'none'; _originalSetCount = 0; _sessionReadiness = null; _sessionPhase = 'idle'; render(); return; }   // "Not now": nothing starts, as on the check-in
+      session.createdAt = at; session.updatedAt = at;
     }
     // v11: guided warmup — emoji feedback adjusts working weight before session starts
     // Skip for deload weeks (light weight, no adjustment meaningful)
@@ -15713,6 +15766,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
   function tickRest(){
     if (!restTimer.endAt) return;
     const diffSec = (restTimer.endAt - Date.now()) / 1000;
+    v1855RestCues(diffSec);   // 18.5.5: 10 seconds left
     if (diffSec > 0){
       const remCeil = Math.ceil(diffSec);
       if (remCeil <= 3 && remCeil >= 1 && remCeil !== _v183LastPipSec){ _v183LastPipSec = remCeil; v183Pip(); }
@@ -21595,6 +21649,112 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
       o.start(t); o.stop(t + 0.1);
     }catch(_){}
   }
+
+  /* ── 18.5.5: audio cues ──
+     One switch, the one the rest beep already used (Settings → UI & Performance, settings.ui.sound; nothing new is
+     saved). On, a new workout opens with a 3-2-1 countdown after the check-in and the session clock starts at Go; the
+     rest timer gives a double beep with 10 seconds left, its 3-2-1 pips and the beep at zero, whether the rest sheet
+     is open or closed to the header badge. Off, the app behaves as 18.5.4. The sounds are made here (Web Audio), so
+     they work offline; on iPhone they mix with music and follow the silent switch. */
+  const V1855_WARN = 10;   // seconds of rest left when the heads-up plays
+  let _v1855Arm = 0;       // the end time of the rest whose heads-up is still to come (0: none). Armed while more than 10 s are left
+  function v1855Tone(freq, dur, peak, delay){   // one sine tone on the app's audio context, `delay` seconds from now
+    try{
+      if (!_audioCtx){ const AC = window.AudioContext || window.webkitAudioContext; if (AC) _audioCtx = new AC(); }
+      if (!_audioCtx) return;
+      if (_audioCtx.state !== 'running'){ const r = _audioCtx.resume(); if (r && r.catch) r.catch(() => {}); }
+      const t = _audioCtx.currentTime + (delay || 0), o = _audioCtx.createOscillator(), g = _audioCtx.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      o.connect(g); g.connect(_audioCtx.destination);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.start(t); o.stop(t + dur + 0.02);
+    }catch(_){}
+  }
+  function v1855Warn(){ v1855Tone(880, 0.08, 0.3, 0); v1855Tone(880, 0.08, 0.3, 0.16); }   // the heads-up: two short high beeps
+  // Called on every tick of a rest, from tickRest (sheet open) and tickRestMiniBadge (closed to the header).
+  function v1855RestCues(diffSec){
+    const end = restTimer.endAt;
+    if (!end || !(diffSec > 0)) return;
+    if (diffSec > V1855_WARN) _v1855Arm = end;   // a new rest, or one made longer with +10s, arms the heads-up again
+    else if (_v1855Arm === end){
+      _v1855Arm = 0;
+      if (diffSec > V1855_WARN - 1.5 && state.settings?.ui?.sound) v1855Warn();   // a jump past 10 (−10s, or the app was in the background) stays quiet
+    }
+    const c = Math.ceil(diffSec);
+    if (c >= 1 && c <= 3 && c !== _v183LastPipSec){ _v183LastPipSec = c; v183Pip(); }   // the 3-2-1 the open sheet gave since 18.3, now also with it closed
+  }
+  // What goes on the bar first: the warm-up's first set, or the workout's first set when there is no warm-up (the
+  // warm-up off, a deload week, or no ramp). The same weight, reps and plates the warm-up sheet or the workout shows.
+  function v1855FirstLoad(session){
+    let ramp = [];
+    if (state.settings.amrap?.enableGuidedWarmup !== false && session.phase !== 'deload'){ try{ ramp = buildWarmupRamp(session); }catch(_){ ramp = []; } }   // as startOrResume decides
+    if (ramp.length) return { weight:ramp[0].weight, reps:ramp[0].reps, label:(ramp[0].fromRealization ? 'Ramp-up set 1 of ' : 'Warm-up set 1 of ') + ramp.length };
+    const set = session.sets[session.activeSetIndex || 0];
+    if (!set) return null;
+    return { weight:set.weight, reps:set.targetReps, label:v17SetName(session, set).full };
+  }
+  // The steps before a workout with audio cues on. startOrResume calls it after the check-in, before the warm-up.
+  // First the bar: what the first set needs, with its plates, and nothing timed yet. "Start the countdown" runs 3-2-1-Go,
+  // and Go becomes the session's start; "Start now" goes straight to Go. It resolves with the time of Go, or with null
+  // for "Not now", and then the workout does not start (as "Not now" on the check-in).
+  function v1855Countdown(session){
+    return new Promise(resolve => {
+      let ov = document.getElementById('v1855Count');
+      if (!ov){
+        ov = document.createElement('div'); ov.id = 'v1855Count'; ov.className = 'v1855-count'; ov.hidden = true;
+        ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'v1855CountH');
+        ov.innerHTML = '<div class="v1855-count-card"><p class="v1855-count-h" id="v1855CountH"></p>'
+          + '<div class="v1855-load"><div class="v1855-load-k"></div><div class="v1855-load-w"><b></b><span></span></div><div class="plate-svg-wrap v1855-load-svg"></div><div class="v1855-load-p"></div></div>'
+          + '<div class="v1855-count-n" aria-live="assertive"></div><p class="v1855-count-s"></p>'
+          + '<button type="button" class="btn-p v1855-count-go">Start the countdown</button><button type="button" class="btn-s v1855-count-skip">Start now</button>'
+          + '<button type="button" class="v1855-count-later">Not now</button></div>';
+        document.body.appendChild(ov);
+      }
+      const q = c => ov.querySelector(c), head = q('.v1855-count-h'), num = q('.v1855-count-n'), cap = q('.v1855-count-s');
+      const goBtn = q('.v1855-count-go'), skip = q('.v1855-count-skip'), later = q('.v1855-count-later'), name = getLiftMeta(session.liftId)?.name || 'Workout';
+      const L = v1855FirstLoad(session), box = q('.v1855-load');
+      box.hidden = !L;
+      if (L){
+        q('.v1855-load-k').textContent = L.label;
+        q('.v1855-load-w b').textContent = formatWeight(L.weight);
+        q('.v1855-load-w span').textContent = '× ' + L.reps + ' reps';
+        let plates = null; try{ plates = calculatePlates(L.weight, session.liftId); }catch(_){}
+        q('.v1855-load-p').textContent = plates?.perSide?.length ? plates.perSide.join(' + ') + ' /side' : (plates?.note || 'Bar only');
+        const svg = q('.v1855-load-svg'); svg.innerHTML = ''; if (plates) v16Safe('countdown plates', () => renderPlateSVG(plates, svg, null));
+      }
+      let k = 3, timer = 0, done = false;
+      const close = () => { ov.classList.remove('show'); setTimeout(() => { if (!ov.classList.contains('show')) ov.hidden = true; }, 220); };
+      const finish = at => { done = true; clearTimeout(timer); goBtn.onclick = skip.onclick = later.onclick = null; resolve(at); };
+      const show = () => { num.textContent = k > 0 ? String(k) : 'Go'; num.classList.toggle('go', k <= 0); num.classList.remove('v1855-pop'); void num.offsetWidth; num.classList.add('v1855-pop'); };
+      const go = () => { if (done) return; k = 0; show(); beep(); const at = nowISO(); finish(at); setTimeout(close, 500); };
+      const next = () => { if (done) return; k--; if (k <= 0){ go(); return; } show(); v183Pip(); timer = setTimeout(next, 1000); };
+      const count = () => {   // "Start the countdown": a tap, so sound is allowed from here
+        if (done) return;
+        ensureAudio();
+        ov.classList.remove('load'); head.textContent = name + ' starts in'; cap.textContent = 'The session clock starts at Go.';
+        show(); v183Pip(); timer = setTimeout(next, 1000);
+        try{ skip.focus({ preventScroll:true }); }catch(_){}
+      };
+      goBtn.onclick = count; skip.onclick = go;
+      later.onclick = () => { if (done) return; finish(null); close(); };
+      ov.classList.add('load'); head.textContent = name + ': load the bar'; cap.textContent = 'Nothing is timed yet. The session clock starts at Go, after the countdown.';
+      num.textContent = ''; num.classList.remove('go', 'v1855-pop');
+      ov.hidden = false; requestAnimationFrame(() => ov.classList.add('show'));
+      setTimeout(() => { if (!done && ov.classList.contains('load')){ try{ goBtn.focus({ preventScroll:true }); }catch(_){} } }, 320);   // after the check-in sheet has closed and handed focus back
+    });
+  }
+  // Settings → "Play the cues": the start countdown and Go, then the 10-seconds-left beeps, whatever the switch says.
+  function v1855Preview(){
+    [0, 0.6, 1.2].forEach(d => v1855Tone(620, 0.09, 0.14, d)); v1855Tone(880, 0.4, 0.35, 1.8);   // as v183Pip and beep sound
+    v1855Tone(880, 0.08, 0.3, 3.0); v1855Tone(880, 0.08, 0.3, 3.16);
+  }
+  document.addEventListener('click', e => { if (e.target && e.target.closest && e.target.closest('#v1855Test')) v1855Preview(); });
+  // iPhone pauses web audio when the app is in the background; a tap brings it back, so the next cue is heard.
+  ['touchend', 'click'].forEach(t => document.addEventListener(t, () => {
+    try{ if (state.settings?.ui?.sound && _audioCtx && _audioCtx.state !== 'running'){ const r = _audioCtx.resume(); if (r && r.catch) r.catch(() => {}); } }catch(_){}
+  }, { capture:true, passive:true }));
 
   /* ── 6. One-Tap CSV Export ── */
   function v183CsvEsc(v){
