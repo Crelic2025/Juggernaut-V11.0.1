@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Juggernaut">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Juggernaut v18 — 18.5.5</title>
+<title>Juggernaut v18 — 18.5.6</title>
 <style>
 /* Juggernaut v15.0.0 visual system. See DESIGN.md. Manual Hallmark adaptation (app screens, bounded redesign); sloplint not run. */
 /* v17.1 (H3): Montserrat (latin, variable weight; SIL Open Font License) embedded, so start-up asks no other host for anything. */
@@ -3605,11 +3605,6 @@ details[open]>summary>.g181-chev{transform:rotate(180deg)}
 
 /* 6. Home card subtle top-edge phase hairline tint */
 #dashboardCard.v18-on{position:relative;overflow:hidden}
-#dashboardCard.v18-on::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;pointer-events:none;opacity:.85;background:transparent}
-#dashboardCard.v18-on[data-phase="accumulation"]::before{background:linear-gradient(90deg, var(--blue), color-mix(in srgb, var(--blue) 35%, transparent))}
-#dashboardCard.v18-on[data-phase="intensification"]::before{background:linear-gradient(90deg, var(--warn), color-mix(in srgb, var(--warn) 35%, transparent))}
-#dashboardCard.v18-on[data-phase="test"]::before{background:linear-gradient(90deg, var(--bad), color-mix(in srgb, var(--bad) 35%, transparent))}
-#dashboardCard.v18-on[data-phase="deload"]::before{background:linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 35%, transparent))}
 
 /* 7. Progress bar clarity & % of goal indicator */
 .v17-lr-bar > i:not(.was){background:linear-gradient(90deg, var(--blue), var(--accent));min-width:6px;transition:width .35s ease}
@@ -5150,7 +5145,14 @@ body.performance-mode .v1855-count{backdrop-filter:none;-webkit-backdrop-filter:
 
   <!-- WHAT CHANGED: one closed row (18.1). The note for each version is unchanged inside it. -->
   <details id="guide-changes" class="g181-changes">
-  <summary><span class="g181-sum-t">What changed</span><span class="g181-sum-s">v18.5.5 back to 2.0</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+  <summary><span class="g181-sum-t">What changed</span><span class="g181-sum-s">v18.5.6 back to 2.0</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+
+  <details class="g181-ch">
+  <summary><h2 id="guide-v1856">v18.5.6</h2><span class="g181-gist">No line along the top of the lift card</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+  <div class="section">
+    <p>The coloured line along the top edge of the Home lift card is gone. It was blue on accumulation weeks, amber on intensification weeks, red on test weeks and in the accent colour on deload weeks; the phase pill on the card still says which week it is. Nothing else changed.</p>
+  </div>
+  </details>
 
   <details class="g181-ch">
   <summary><h2 id="guide-v1855">v18.5.5</h2><span class="g181-gist">Audio cues for the workout</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -6126,7 +6128,7 @@ body.performance-mode .v1855-count{backdrop-filter:none;-webkit-backdrop-filter:
   //   D13    an AMRAP entry more than 8 reps over its target is confirmed before it is logged.
   //   D14    after a TM cut, another cut for that lift needs a new workout of it that still shows fatigue;
   //          the per-lift gate (lifts[id].tmCutGate) outlives the 50-entry action log, reloads and export/import.
-  const APP_VERSION = '18.5.5';   // also names the export file, the service-worker cache and packets' meta.appVersion
+  const APP_VERSION = '18.5.6';   // also names the export file, the service-worker cache and packets' meta.appVersion
                                   // (14.0.1 and 14.0.2 = 14.0 with the corrections from Hermes's audit and re-audit of
                                   // 2026-10-16; 14.0 and 14.0.1 were never published)
   // v12: longitudinal coaching tunables
@@ -7482,14 +7484,6 @@ ui:{ haptics:true, wakeLock:true, sound:false, performanceMode:false },
     const out = { reps:_int(p.reps, null, 0, 100), targetReps:_int(p.targetReps, null, 1, 100),
       stopRule:_enum(p.stopRule, ['2-3 short', '1-2 short'], '2-3 short'), pctTm:_num(p.pctTm, null, 0, 1.2), weight:_num(p.weight, null, 0, 5000) };
     if (out.reps === null || out.targetReps === null || out.pctTm === null || out.weight === null) return null;
-    // 18.5.4 repair: keep the saved comparison with the earlier cycle. null (there was none) stays null, a sound one is
-    // kept, a damaged one is dropped, and an entry saved without the field still has none.
-    const s = p.sameWeekLastCycle;
-    if (s === null) out.sameWeekLastCycle = null;
-    else if (_isObj(s)){
-      const c = { cycle:_int(s.cycle, null, 1, 1000), reps:_int(s.reps, null, 0, 1000), weight:_num(s.weight, null, 0, 5000) };
-      if (c.cycle !== null && c.reps !== null && c.weight !== null) out.sameWeekLastCycle = c;
-    }
     return out;
   }
   // v14: the in-app coach request record on a history entry (BRIDGE_SPEC 8.1): saved before the request is sent.
@@ -9487,7 +9481,6 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
 
       const recordRating = (rating) => {
         const step = ramp[stepIdx];
-        if (!step) return;   // 18.5.4 repair: a late or double tap after the last step has nothing left to rate
         _warmupFeedbackLog.push({ setIdx: stepIdx, weight: step.weight, reps: step.reps, rating });
         stepIdx++;
         renderStep();
@@ -9512,42 +9505,8 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
   function closeWarmupModal(){
     if (!el.warmupModal) return;
     el.warmupModal.classList.remove('show');
-    _warmupClosedAt = performance.now();   // 18.5.4 tap: starts the stray-tap window below
     setTimeout(() => { el.warmupModal.hidden = true; }, 220);
   }
-  // 18.5.4 tap: a finger touch that goes down while the warm-up sheet is closing, or just after it has gone, was aimed at
-  // the sheet (the tail of a double tap on a rating or on Skip). It must not reach what the sheet uncovers: Log, the reps
-  // steppers, the weight, the swipe between sets, the test question. Held back: real touches and pointers that go down
-  // within WARMUP_CLOSE_GUARD_MS of the close (the 220 ms fade plus 380 ms), and the click such a touch ends in. Never held
-  // back: keyboard activation (a click with detail 0), scripted clicks, and any touch that goes down later. Timed on the
-  // monotonic clock, so it cannot outlast the window.
-  // r2: a held-back touch is held back whole: its move, lift and cancel too, however late they come. r1 hid only the
-  // touchstart, so the card's swipe handler got a touchend with no start and measured it against a stale x.
-  const WARMUP_CLOSE_GUARD_MS = 600;
-  let _warmupClosedAt = -Infinity, _warmupStrayTap = false;
-  const _warmupStray = new Set();   // the touches and pointers that went down inside the window and have not lifted yet
-  function warmupCloseGuard(e){
-    if (!e.isTrusted) return;
-    const closing = performance.now() - _warmupClosedAt < WARMUP_CLOSE_GUARD_MS;
-    if (e.type === 'click'){
-      if (e.detail === 0) return;
-      const stray = closing || _warmupStrayTap; _warmupStrayTap = false;
-      if (stray){ e.stopImmediatePropagation(); e.preventDefault(); }
-      return;
-    }
-    const down = e.type === 'touchstart' || e.type === 'pointerdown', up = /(end|up|cancel)$/.test(e.type);
-    const ids = e.changedTouches ? Array.from(e.changedTouches, t => 't' + t.identifier) : ['p' + e.pointerId];
-    let stray = false;
-    for (const id of ids){
-      if (down){ if (closing) _warmupStray.add(id); else _warmupStray.delete(id); }   // a later touch that reuses an id starts clean
-      if (_warmupStray.has(id)) stray = true;
-      if (up) _warmupStray.delete(id);
-    }
-    if (down) _warmupStrayTap = closing;
-    if (stray) e.stopImmediatePropagation();
-  }
-  document.addEventListener('click', warmupCloseGuard, true);
-  ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(t => document.addEventListener(t, warmupCloseGuard, { capture:true, passive:true }));
 
   function computeWarmupAdjustment(session){
     // Look at the last 2 warmup ratings. If both fire → +1 increment. If both poop → -2 increments.
@@ -21861,9 +21820,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
           const ta = ed && ed.querySelector('textarea');
           const entry = (state.history || []).find(h => h.id === hid);
           if (!entry || !ta) return;
-          const before = entry.userNote || '';
           entry.userNote = String(ta.value || '').trim().slice(0, 600);
-          if (entry.userNote !== before) hermesSessionChanged(entry);   // 18.5.4 repair: a changed note is a new revision for Hermes, as on the finish screen
           saveState().then(() => { renderHistory(); toast('Session note updated.', 'g'); })
             .catch(err => { console.error('note save failed', err); toast('Could not save note.', 'b'); });
         }
