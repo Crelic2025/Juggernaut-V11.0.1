@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Juggernaut">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Juggernaut v18 — 18.5.7</title>
+<title>Juggernaut v18 — 18.5.8</title>
 <style>
 /* Juggernaut v15.0.0 visual system. See DESIGN.md. Manual Hallmark adaptation (app screens, bounded redesign); sloplint not run. */
 /* v17.1 (H3): Montserrat (latin, variable weight; SIL Open Font License) embedded, so start-up asks no other host for anything. */
@@ -4396,6 +4396,41 @@ html[data-theme="light"] .v1857-rf{filter:none}
 html[data-theme="light"] .v1857-rf[style*="#FFE45C"]{color:#c9a400}
 html[data-theme="light"] .v1857-rf[style*="#FFB703"]{color:#d98c00}
 
+/* ═══════════════ Juggernaut 18.5.8: the cycle map, more vivid ═══════════════
+   Still the same drawing, and the columns keep their 18.5.7 colour and glow. Plasma in the wave colours around the top-set
+   line, a beam down the week band, a sweep of light across the lit blocks, a flare on a tapped week, and a soft bloom behind
+   the wave names, the tests done and this week (.v1858-bloom: its own layer, so the blur is worked out once per drawing and
+   the effects over the map never redo it).
+   Performance mode: no bloom (it is a blur) and no motion. Light theme: no bloom and no plasma. */
+.v17-mapwrap{isolation:isolate}
+.v1858-bloom{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible;filter:blur(9px) saturate(1.8) brightness(1.25);transform:translateZ(0)}
+.v1858-bsky{fill:var(--sky)}
+.v1858-plasma{fill:none;stroke-width:7;stroke-linejoin:round;stroke-linecap:round;opacity:.7}
+.v1857-lglow{stroke-width:4.5;opacity:.3}   /* the white glow now sits inside the plasma (18.5.7: 8 wide at .2) */
+.v17m-band{fill:rgba(60,110,255,.1);stroke:rgba(150,190,255,.7)}   /* clearer glass (18.5.7: .22); the beam gives the light */
+.v1858-beam{pointer-events:none}
+.v1858-bcap{fill:#cfe0ff;opacity:.95}
+.v1858-shine{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  body:not(.performance-mode) .v17-map.v1857-arm .v1858-plasma{stroke-dasharray:1;stroke-dashoffset:1}
+  body:not(.performance-mode) .v1858-bloom.v1857-arm{opacity:0}
+  body:not(.performance-mode) .v17-map.v1857-on .v1858-shine{animation:v1858shine2 12s ease-in-out 6s infinite}
+  body:not(.performance-mode) .v17-map.v1857-on .v1857-gemglow{transform-box:fill-box;transform-origin:50% 50%;animation:v1858gem 3.2s ease-in-out infinite}
+  body:not(.performance-mode) .v17-map.anim .v1858-plasma{stroke-dasharray:1;stroke-dashoffset:1;animation:v17draw .9s ease-out .45s forwards}
+  body:not(.performance-mode) .v1858-bloom.anim{animation:v1858bloom 1s ease-out .95s both}
+  body:not(.performance-mode) .v17-map.anim .v1858-shine{animation:v1858shine 1s ease-in-out 1.55s both}   /* after the rule above, so the entrance wins while both apply */
+}
+@keyframes v1858bloom{from{opacity:0}}
+@keyframes v1858shine{0%{transform:translateX(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateX(480px);opacity:0}}
+@keyframes v1858shine2{0%{transform:translateX(0);opacity:0}2%{opacity:.5}9%{transform:translateX(480px);opacity:.5}10%,100%{transform:translateX(480px);opacity:0}}
+@keyframes v1858gem{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+body.performance-mode .v1858-bloom{display:none}
+html[data-theme="light"] .v1858-bloom,
+html[data-theme="light"] .v1858-plasma{display:none}
+html[data-theme="light"] .v17m-band{fill:rgba(60,110,255,.14)}
+html[data-theme="light"] .v1858-beam{opacity:.6}
+html[data-theme="light"] .v1858-bcap{fill:#3b6fff}
+
 </style>
 </head>
 <body>
@@ -5296,7 +5331,22 @@ html[data-theme="light"] .v1857-rf[style*="#FFB703"]{color:#d98c00}
 
   <!-- WHAT CHANGED: one closed row (18.1). The note for each version is unchanged inside it. -->
   <details id="guide-changes" class="g181-changes">
-  <summary><span class="g181-sum-t">What changed</span><span class="g181-sum-s">v18.5.7 back to 2.0</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+  <summary><span class="g181-sum-t">What changed</span><span class="g181-sum-s">v18.5.8 back to 2.0</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+
+  <details class="g181-ch">
+  <summary><h2 id="guide-v1858">v18.5.8</h2><span class="g181-gist">The cycle map, more vivid</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+  <div class="section">
+    <p>The cycle map keeps its drawing, and its columns keep the colour and glow they had in 18.5.7. This round adds light around them. The weights, the program, what is saved and what goes to Hermes are unchanged.</p>
+    <ul style="margin-left:18px;line-height:1.6">
+      <li><strong>The top-set line</strong> has plasma in the wave colours around its white core: yellow through the 10s, red through the 3s.</li>
+      <li><strong>The week highlight</strong> is clearer glass, with a beam of light down it and a bright edge at its top.</li>
+      <li><strong>A sweep of light</strong> crosses every lit block at the end of the entrance, and again now and then while the map is on screen.</li>
+      <li><strong>Tap a week</strong> and it flares white, then settles back into its colour. A week ahead lights up its glass.</li>
+      <li><strong>A soft glow</strong> behind the wave names you have reached, the tests done and this week. The tests’ diamonds pulse gently.</li>
+      <li><strong>Prefer it still?</strong> Performance mode (Settings → UI &amp; Performance) turns off the glow, which is a blur, and all motion. The light theme has no glow or plasma.</li>
+    </ul>
+  </div>
+  </details>
 
   <details class="g181-ch">
   <summary><h2 id="guide-v1857">v18.5.7</h2><span class="g181-gist">The cycle map, lit</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -6296,7 +6346,7 @@ html[data-theme="light"] .v1857-rf[style*="#FFB703"]{color:#d98c00}
   //   D13    an AMRAP entry more than 8 reps over its target is confirmed before it is logged.
   //   D14    after a TM cut, another cut for that lift needs a new workout of it that still shows fatigue;
   //          the per-lift gate (lifts[id].tmCutGate) outlives the 50-entry action log, reloads and export/import.
-  const APP_VERSION = '18.5.7';   // also names the export file, the service-worker cache and packets' meta.appVersion
+  const APP_VERSION = '18.5.8';   // also names the export file, the service-worker cache and packets' meta.appVersion
                                   // (14.0.1 and 14.0.2 = 14.0 with the corrections from Hermes's audit and re-audit of
                                   // 2026-10-16; 14.0 and 14.0.1 were never published)
   // v12: longitudinal coaching tunables
@@ -19134,6 +19184,12 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     defs += '<linearGradient id="' + uid + 'sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".09" stop-color="#fff" stop-opacity=".6"/><stop offset=".2" stop-color="#fff" stop-opacity="0"/></linearGradient>'
       + '<radialGradient id="' + uid + 'bk" cx=".5" cy=".5" r=".5"><stop offset="0" class="v1857-sky" stop-opacity=".75"/><stop offset="1" class="v1857-sky" stop-opacity="0"/></radialGradient>'
       + '<radialGradient id="' + uid + 'gw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>';
+    // 18.5.8: the plasma around the top-set line runs through the wave colours, left to right; the band's beam; the sweep of light
+    const px0 = xs[0], px1 = xs[N - 1] + bw, wc = wi => (xs[wi * 4] + xs[wi * 4 + 3] + bw) / 2;
+    defs += '<linearGradient id="' + uid + 'lp" gradientUnits="userSpaceOnUse" x1="' + px0 + '" y1="0" x2="' + px1 + '" y2="0">'
+        + PROGRAM.waves.map((wv, wi) => '<stop offset="' + ((wc(wi) - px0) / (px1 - px0)).toFixed(3) + '" stop-color="' + V17_WAVE[wv] + '"/>').join('') + '</linearGradient>'
+      + '<linearGradient id="' + uid + 'bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="v1857-sky" stop-opacity=".42"/><stop offset=".55" class="v1857-sky" stop-opacity=".06"/><stop offset="1" class="v1857-sky" stop-opacity="0"/></linearGradient>'
+      + '<linearGradient id="' + uid + 'sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>';
     // 18.5.7: each week's blocks, bottom up, as they are drawn (the stacks, their glow and this week's sweep all use them)
     const B = D.weeks.map(w => {
       let y = floor; const bl = [];
@@ -19158,7 +19214,9 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
       s += '<rect class="v1857-gnd" x="' + f(edge(i, -1)) + '" y="' + (floor - .25) + '" width="' + f(edge(i, 1) - edge(i, -1)) + '" height="1.5" fill="' + v17Col(w.wk) + '" style="--d:' + (i * 34 + 200) + 'ms"/>';
     });
     // the week band; 18.5.7: in a group that glides it to a tapped week (v1857Glide). The rect is as it was (v1852Stack lengthens it)
-    if (sel >= 0) s += '<g class="v1857-band" data-sel="' + sel + '" data-x="' + (xs[sel] - 5) + '"><rect x="' + (xs[sel] - 5) + '" y="' + (y0 - 6) + '" width="' + (bw + 10) + '" height="' + (H - y0 + 10) + '" rx="10" class="v17m-band"/></g>';
+    if (sel >= 0) s += '<g class="v1857-band" data-sel="' + sel + '" data-x="' + (xs[sel] - 5) + '"><rect x="' + (xs[sel] - 5) + '" y="' + (y0 - 6) + '" width="' + (bw + 10) + '" height="' + (H - y0 + 10) + '" rx="10" class="v17m-band"/>'
+      + '<rect class="v1858-beam" x="' + (xs[sel] - 5) + '" y="' + (y0 - 6) + '" width="' + (bw + 10) + '" height="' + (sh + 12) + '" rx="10" fill="url(#' + uid + 'bm)"/>'   // 18.5.8: a beam of light down the band, and a bright edge at its top
+      + '<rect class="v1858-bcap" x="' + (xs[sel] - 1) + '" y="' + (y0 - 5.2) + '" width="' + (bw + 2) + '" height="1.6" rx=".8"/></g>';
     D.weeks.forEach((w, i) => {   // 18.5.7: a glow behind each week reached, and its light on the floor
       if (w.state === 'future') return;
       const k = keyOf(w.wk), top = B[i].top, d = ' style="--d:' + (i * 34 + 260) + 'ms"';
@@ -19207,6 +19265,13 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
       }
     });
     if (em) s += '<g class="v1857-embers">' + em + '</g>';
+    // 18.5.8: a sweep of light across every lit block, at the end of the entrance and now and then after (clipped to the blocks)
+    const litB = [];
+    D.weeks.forEach((w, i) => { if (w.state === 'future') return; B[i].bl.forEach(b => { if (!b.ramp) litB.push([xs[i], b.y, bw, b.h]); }); if (B[i].cap) litB.push([xs[i], B[i].cap.y, bw, B[i].cap.h]); });
+    if (litB.length){
+      defs += '<clipPath id="' + uid + 'lc">' + litB.map(r => '<rect x="' + r[0] + '" y="' + r[1] + '" width="' + r[2] + '" height="' + r[3] + '" rx="3.5"/>').join('') + '</clipPath>';
+      s += '<g clip-path="url(#' + uid + 'lc)"><g class="v1858-shine"><rect x="' + (gl - 70) + '" y="' + (y0 - 10) + '" width="44" height="' + (sh + 20) + '" fill="url(#' + uid + 'sh)" transform="skewX(-16)"/></g></g>';
+    }
     // the top set, one level a week; 18.5.7: a lit filament, drawn by a spark, with a pulse along it now and then
     const ly = p => sh - 5 - (p - .50) / .40 * (sh - 36), ys = D.weeks.map(w => y0 + ly(w.top));
     const path = (a, b) => { let d = 'M' + f(edge(a, -1)) + ' ' + f(ys[a]); for (let i = a; i <= b; i++){ d += ' H' + f(edge(i, 1)); if (i < b) d += ' V' + f(ys[i + 1]); } return d; };
@@ -19214,6 +19279,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     const dfut = last < N - 1 ? 'M' + f(edge(last, 1)) + ' ' + f(ys[last]) + ' V' + f(ys[last + 1]) + path(last + 1, N - 1).replace(/^M[\d.]+ [\d.]+/, '') : '';
     s += '<path d="' + dl + '" class="v17m-halo" pathLength="1"/>' + (dfut ? '<path d="' + dfut + '" class="v17m-halo fut"/>' : '');   // 18.5.7: in two parts, so the one under the weeks reached draws with the line (it was one path over all sixteen)
     if (dfut) s += '<path d="' + dfut + '" class="v17m-fut"/>';
+    s += '<path d="' + dl + '" class="v1858-plasma" pathLength="1" style="stroke:url(#' + uid + 'lp)"/>';   // 18.5.8: plasma in the wave colours around the white core
     s += '<path d="' + dl + '" class="v1857-lglow" pathLength="1"/>';
     s += '<path d="' + dl + '" class="v17m-line" pathLength="1"/>';
     s += '<path d="' + dl + '" class="v1857-spark g" pathLength="1"/><path d="' + dl + '" class="v1857-spark" pathLength="1"/>'
@@ -19266,7 +19332,23 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     const label = 'Cycle ' + D.cycle + ' map. ' + N + ' weeks in four waves. Each block is a planned set; white caps are reps added over the plan. The top set climbs in steps to a peak on each wave’s test. '
       + (D.cur < N ? 'Week ' + (D.cur + 1) + ' is the current week. ' : 'The cycle is complete. ') + done + ' of ' + (N * D.act.length) + ' sessions are done.';
     const svg = '<svg class="v17-map' + (o.anim ? ' anim' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeHtml(label) + '"><defs>' + defs + '</defs>' + s + '</svg>';
-    return taps ? '<div class="v17-mapwrap">' + svg + taps + '</div>' : svg;
+    // 18.5.8: the bloom. A soft glow behind a few lit things, blurred by CSS (.v1858-bloom): each wave reached (its name, gain and
+    // rule), the tests done and this week. Not the columns or the sessions: they keep their 18.5.7 glow.
+    // A separate layer, so the blur is worked out once per drawing and the effects over the map never redo it.
+    let gs = '';
+    PROGRAM.waves.forEach((wv, wi) => {
+      const a0 = wi * 4; if (a0 > D.cur) return;
+      const x = xs[a0], wd = xs[a0 + 3] + bw - x, c = V17_WAVE[wv], lit = D.cur > a0 + 3 ? wd : Math.min(wd, xs[Math.min(D.cur, N - 1)] + bw - x);
+      gs += '<rect x="' + (x - 1) + '" y="4" width="24" height="12" rx="5" fill="' + c + '" opacity=".75"/><rect x="' + x + '" y="20" width="' + f(lit) + '" height="4" rx="2" fill="' + c + '"/>';   // shapes, not text: the card's words stay as they were
+      if (wv in D.gains) gs += '<rect x="' + (x + wd - 50) + '" y="5" width="50" height="10" rx="5" fill="#fff" opacity=".22"/>';
+    });
+    D.weeks.forEach((w, i) => {
+      const cx = xs[i] + bw / 2, y = ys[i];
+      if (w.wk.phase === 'realization' && i < D.cur) gs += '<circle cx="' + f(cx) + '" cy="' + f(y) + '" r="6" fill="#fff"/>';
+      else if (w.wk.phase !== 'realization' && i === D.cur) gs += '<circle cx="' + f(cx) + '" cy="' + f(y) + '" r="7" class="v1858-bsky"/>';
+    });
+    const bloom = '<svg class="v1858-bloom" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" focusable="false">' + gs + '</svg>';
+    return taps ? '<div class="v17-mapwrap">' + bloom + svg + taps + '</div>' : svg;
   }
   /* ═══════════════ Juggernaut 18.5.7: the cycle map's motion ═══════════════
      Display only. Each map (Home 'hm', Program 'pg') and Home's ring ('hmring') plays its entrance when it comes into
@@ -19280,7 +19362,8 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
   function v1857Calm(){ return !!(document.body && document.body.classList.contains('performance-mode')) || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function v1857Els(st){   // the map, and the tiers drawn under it in its columns (18.5.2), which play with it
     const el = st.el, stack = el && el.closest ? el.closest('.v1852-stack') : null, low = stack ? stack.querySelector('.v1852-low') : null;
-    return low ? [el, low] : el ? [el] : [];
+    const bloom = el && el.parentElement && el.parentElement.classList.contains('v17-mapwrap') ? el.parentElement.querySelector('.v1858-bloom') : null;   // 18.5.8: the bloom fades in with it
+    return [el, low, bloom].filter(Boolean);
   }
   function v1857Play(uid){
     const st = _v1857[uid]; if (!st || !st.el || !st.el.isConnected) return;
@@ -19318,6 +19401,13 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     g.style.transition = 'none'; g.style.transform = 'translateX(' + (px - x) + 'px)';
     void g.getBoundingClientRect();
     g.style.transition = 'transform .36s cubic-bezier(.2,.9,.25,1)'; g.style.transform = '';
+    v1858Flare(el, sel);
+  }
+  function v1858Flare(el, sel){   // 18.5.8: the tapped week flares white and settles back into its colour (a week ahead: its glass lights up)
+    const stack = el.querySelectorAll('g.v17m-stack')[sel]; if (!stack || typeof stack.animate !== 'function') return;
+    const hot = stack.querySelector('.v1857-hot');
+    if (hot) hot.animate([{ opacity:.8 }, { opacity:0 }], { duration:650, easing:'cubic-bezier(.2,.7,.3,1)' });
+    else stack.querySelectorAll('.v1857-glass').forEach(r => r.animate([{ fillOpacity:.6 }, { fillOpacity:.13 }], { duration:650, easing:'cubic-bezier(.2,.7,.3,1)' }));
   }
   function v1857Count(ring){   // the ring's percent counts up as its arcs fill
     const sp = ring.querySelector('span'), to = sp ? parseInt(sp.textContent, 10) : NaN;
