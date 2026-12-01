@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Juggernaut">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Juggernaut v18 — 18.5.6</title>
+<title>Juggernaut v18 — 18.5.7</title>
 <style>
 /* Juggernaut v15.0.0 visual system. See DESIGN.md. Manual Hallmark adaptation (app screens, bounded redesign); sloplint not run. */
 /* v17.1 (H3): Montserrat (latin, variable weight; SIL Open Font License) embedded, so start-up asks no other host for anything. */
@@ -4245,6 +4245,157 @@ body.performance-mode .v1855-count{backdrop-filter:none;-webkit-backdrop-filter:
 .v1855-cue .sg-note{margin:0 0 10px}
 .v1855-cue .btn-s{min-height:44px;padding:0 18px;white-space:nowrap}
 
+/* ═══════════════ Juggernaut 18.5.7: the cycle map, lit ═══════════════
+   The same drawing: v17MapSvg's blocks, line, marks and numbers are where they were and mean what they did. Weeks done
+   glow like hot metal, weeks ahead are glass, the top set is a lit filament, the tests are gems and this week is a
+   beacon. .anim plays the entrance, .v1857-arm holds the map at its first frame until it is in view, .v1857-on runs the
+   small effects while it is on screen. Performance mode and Reduce Motion: the still drawing only. */
+.v1857-sky{stop-color:var(--sky)}
+.v1857-aura{opacity:.8}
+.v1857-aura.now{opacity:1}
+.v1857-pool{opacity:.95}
+.v1857-gnd{opacity:.85}
+.v1857-rlg{opacity:.3}
+.v1857-spec{fill:#fff;opacity:.5}
+.v1857-glass{fill-opacity:.13;stroke-opacity:.62;stroke-width:1}
+.v1857-hot{opacity:0}
+.v1857-hot rect{fill:#fff}
+.v17m-stack.now rect:not(.v17m-cap){filter:none}   /* this week's glow is drawn behind it (.v1857-aura.now), not a filter on each block */
+.v1857-lglow{fill:none;stroke:#fff;stroke-width:8;stroke-linejoin:round;stroke-linecap:round;opacity:.2}
+.v1857-spark,.v1857-pulse{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:.05 3;stroke-dashoffset:.05;opacity:0}
+.v1857-spark{stroke-width:3.4}
+.v1857-pulse{stroke-width:3.2}
+.v1857-spark.g,.v1857-pulse.g{stroke-width:13;stroke:#d8e6ff;stroke-opacity:.38}
+.v1857-gemglow{opacity:.85}
+.v1857-facet{fill:#8fa3cf;opacity:.5}
+.v1857-orbit{fill:none;stroke-width:1.2;stroke-dasharray:2.4 3.3;stroke-linecap:round;opacity:.8}
+.v1857-ping{fill:none;stroke:var(--sky);stroke-width:2;opacity:0;vector-effect:non-scaling-stroke}
+.v1857-sweep,.v1857-glint,.v1857-em{opacity:0}
+.v1857-glint{fill:#fff}
+.v1857-band{will-change:transform}
+.v1857-lg{fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;opacity:.2}
+.v1857-lg.sky{stroke:var(--sky)}
+.v1857-lg.mint{stroke:var(--mint)}
+.v1857-bg{pointer-events:none}
+.v185-ring svg{overflow:visible}
+.v1857-rt{fill:none;stroke:var(--panel3);stroke-width:4;stroke-linecap:round}
+.v1857-rf{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 2.5px currentColor)}
+@media (prefers-reduced-motion:no-preference){
+  /* held at the first frame until the map is in view */
+  body:not(.performance-mode) .v17-map.v1857-arm .v17m-stack{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);opacity:0}
+  body:not(.performance-mode) .v17-map.v1857-arm .v17m-line,
+  body:not(.performance-mode) .v17-map.v1857-arm .v17m-halo:not(.fut),
+  body:not(.performance-mode) .v17-map.v1857-arm .v1857-lglow{stroke-dasharray:1;stroke-dashoffset:1}
+  body:not(.performance-mode) .v17-map.v1857-arm .v17m-halo.fut,
+  body:not(.performance-mode) .v17-map.v1857-arm .v17m-axis,
+  body:not(.performance-mode) .v17-map.v1857-arm .v1857-heat{opacity:0}
+  body:not(.performance-mode) .v17-map.v1857-arm .v17m-fut,
+  body:not(.performance-mode) .v17-map.v1857-arm .v17m-peak,
+  body:not(.performance-mode) .v17-map.v1857-arm .v1857-gem,
+  body:not(.performance-mode) .v17-map.v1857-arm .v1857-beacon,
+  body:not(.performance-mode) .v17-map.v1857-arm .v1857-aura,
+  body:not(.performance-mode) .v17-map.v1857-arm .v1857-pool,
+  body:not(.performance-mode) .v17-map.v1857-arm .v1857-refl,
+  body:not(.performance-mode) .v17-map.v1857-arm .v1857-gnd{opacity:0}
+  body:not(.performance-mode) .v17-map.v1857-arm .v1857-rl,
+  body:not(.performance-mode) .v17-map.v1857-arm .v1857-rlg{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0)}
+  body:not(.performance-mode) .v17-map.v1857-arm .v1857-sp{opacity:.15}
+  /* the entrance */
+  body:not(.performance-mode) .v17-map.anim .v1857-hot{animation:v1857cool .9s ease-out both;animation-delay:var(--dh)}
+  body:not(.performance-mode) .v17-map.anim .v1857-aura,
+  body:not(.performance-mode) .v17-map.anim .v1857-pool,
+  body:not(.performance-mode) .v17-map.anim .v1857-refl,
+  body:not(.performance-mode) .v17-map.anim .v1857-gnd{animation:v1857in .7s ease-out both;animation-delay:var(--d)}
+  body:not(.performance-mode) .v17-map.anim .v1857-rl,
+  body:not(.performance-mode) .v17-map.anim .v1857-rlg{transform-box:fill-box;transform-origin:0 50%;animation:v1857grow .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+  body:not(.performance-mode) .v17-map.anim .v1857-lglow,
+  body:not(.performance-mode) .v17-map.anim .v17m-halo:not(.fut){stroke-dasharray:1;stroke-dashoffset:1;animation:v17draw .9s ease-out .45s forwards}
+  body:not(.performance-mode) .v17-map.anim .v17m-halo.fut{animation:v17fade .4s ease-out 1.1s both}
+  body:not(.performance-mode) .v17-map.anim .v1857-heat{animation:v1857in 1s ease-out both}
+  body:not(.performance-mode) .v17-map.anim .v17m-axis{animation:v17fade .4s ease-out .4s both}
+  /* the tiers under the map (18.5.2) play with it */
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1852-ln.sky,
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1852-ln.mint,
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1857-lg{stroke-dasharray:1;stroke-dashoffset:1}
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1852-dot,
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1852-dia,
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1852-val,
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1852-whisk,
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1852-ln.fut,
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1852-ln.link,
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1852-tick,
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1852-plan,
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1852-pins{opacity:0}
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1852-bar,
+  body:not(.performance-mode) .v1852-low.v1857-arm .v1857-bg{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0)}
+  body:not(.performance-mode) .v1852-low.anim .v1852-ln.sky,
+  body:not(.performance-mode) .v1852-low.anim .v1852-ln.mint,
+  body:not(.performance-mode) .v1852-low.anim .v1857-lg{stroke-dasharray:1;stroke-dashoffset:1;animation:v17draw 1s ease-out .55s forwards}
+  body:not(.performance-mode) .v1852-low.anim .v1852-dot{transform-box:fill-box;transform-origin:50% 50%;animation:v1857pop .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d)}
+  body:not(.performance-mode) .v1852-low.anim .v1852-bar,
+  body:not(.performance-mode) .v1852-low.anim .v1857-bg{transform-box:fill-box;transform-origin:50% 100%;animation:v17rise .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+  body:not(.performance-mode) .v1852-low.anim .v1852-dia,
+  body:not(.performance-mode) .v1852-low.anim .v1852-val,
+  body:not(.performance-mode) .v1852-low.anim .v1852-whisk,
+  body:not(.performance-mode) .v1852-low.anim .v1852-ln.fut,
+  body:not(.performance-mode) .v1852-low.anim .v1852-ln.link,
+  body:not(.performance-mode) .v1852-low.anim .v1852-tick,
+  body:not(.performance-mode) .v1852-low.anim .v1852-plan{animation:v17fade .45s ease-out 1.15s both}
+  body:not(.performance-mode) .v1852-low.anim .v1852-pins{animation:v1857in .5s ease-out 1.25s both}
+  body:not(.performance-mode) .v17-map.anim .v1857-spark{animation:v1857spark .9s ease-out .45s both}
+  body:not(.performance-mode) .v17-map.anim .v1857-gem{transform-box:fill-box;transform-origin:50% 50%;animation:v1857pop .6s cubic-bezier(.3,1.45,.5,1) both;animation-delay:var(--d)}
+  body:not(.performance-mode) .v17-map.anim .v1857-beacon{transform-box:fill-box;transform-origin:50% 50%;animation:v1857pop .6s cubic-bezier(.3,1.6,.5,1) 1.3s both}
+  body:not(.performance-mode) .v17-map.anim .v1857-sp{animation:v1857lit .5s ease-out both;animation-delay:var(--d)}
+  /* while it is on screen */
+  body:not(.performance-mode) .v17-map.v1857-on .v1857-ping{transform-box:fill-box;transform-origin:50% 50%;animation:v1857ping 4s cubic-bezier(.15,.6,.3,1) 1.4s infinite}
+  body:not(.performance-mode) .v17-map.v1857-on .v1857-pulse{animation:v1857pulse 8s cubic-bezier(.45,0,.3,1) 4s infinite}
+  body:not(.performance-mode) .v17-map.v1857-on .v1857-sweep{transform-box:fill-box;animation:v1857sweep 3.4s ease-in-out 1.9s infinite}
+  body:not(.performance-mode) .v17-map.v1857-on .v1857-glint{transform-box:fill-box;transform-origin:50% 50%;animation-name:v1857glint;animation-duration:9s;animation-timing-function:ease-out;animation-iteration-count:infinite}
+  body:not(.performance-mode) .v17-map.v1857-on .v1857-em{transform-box:fill-box;transform-origin:50% 50%;animation-name:v1857em1;animation-timing-function:linear;animation-iteration-count:infinite}
+  body:not(.performance-mode) .v17-map.v1857-on .v1857-em.e2{animation-name:v1857em2}
+  body:not(.performance-mode) .v17-map.v1857-on .v1857-em.e3{animation-name:v1857em3}
+  body:not(.performance-mode) .v17-map.v1857-on .v1857-orbit{transform-box:fill-box;transform-origin:50% 50%;animation:v1857spin 10s linear infinite}
+  body:not(.performance-mode) .v17-map.v1857-on .v17m-s.today{animation:v1857breath 2.6s ease-in-out infinite}
+  /* the ring over the card */
+  body:not(.performance-mode) .v185-ring.v1857-arm .v1857-rf{stroke-dasharray:0 120}
+  body:not(.performance-mode) .v185-ring.v1857-arm span{opacity:0}
+  body:not(.performance-mode) .v185-ring.anim .v1857-rf{animation:v1857arc 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+}
+@keyframes v1857cool{from{opacity:.92}to{opacity:0}}
+@keyframes v1857in{from{opacity:0}}
+@keyframes v1857grow{from{transform:scaleX(0)}}
+@keyframes v1857pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.22);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes v1857spark{0%{stroke-dashoffset:.05;opacity:0}6%{opacity:1}86%{opacity:1}100%{stroke-dashoffset:-.95;opacity:0}}
+@keyframes v1857lit{from{opacity:.15}}
+@keyframes v1857ping{0%{transform:scale(1);opacity:1}55%,100%{transform:scale(4);opacity:0}}
+@keyframes v1857pulse{0%{stroke-dashoffset:.05;opacity:0}3%{opacity:.95}17%{stroke-dashoffset:-.95;opacity:.95}19%,100%{stroke-dashoffset:-.95;opacity:0}}
+@keyframes v1857sweep{0%{transform:translateY(100%);opacity:0}8%{opacity:1}62%{transform:translateY(-22%);opacity:1}63%,100%{transform:translateY(-22%);opacity:0}}
+@keyframes v1857glint{0%{transform:scale(.2) rotate(0deg);opacity:0}4%{transform:scale(1) rotate(45deg);opacity:1}9%,100%{transform:scale(.2) rotate(90deg);opacity:0}}
+@keyframes v1857em1{0%{transform:translate(0,0) scale(.7);opacity:0}15%{opacity:.95}100%{transform:translate(3px,-34px) scale(.2);opacity:0}}
+@keyframes v1857em2{0%{transform:translate(0,0) scale(.8);opacity:0}20%{opacity:.85}100%{transform:translate(-4px,-46px) scale(.25);opacity:0}}
+@keyframes v1857em3{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:1}100%{transform:translate(1.5px,-26px) scale(.15);opacity:0}}
+@keyframes v1857spin{to{transform:rotate(360deg)}}
+@keyframes v1857breath{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes v1857arc{from{stroke-dasharray:0 120}}
+/* light theme: no light effects on a white card, glass a little stronger */
+html[data-theme="light"] .v1857-lglow,
+html[data-theme="light"] .v1857-spark,
+html[data-theme="light"] .v1857-pulse,
+html[data-theme="light"] .v1857-embers,
+html[data-theme="light"] .v1857-glints,
+html[data-theme="light"] .v1857-gemglow,
+html[data-theme="light"] .v1857-sweep,
+html[data-theme="light"] .v1857-lg{display:none}
+html[data-theme="light"] .v1857-aura{opacity:.35}
+html[data-theme="light"] .v1857-pool{opacity:.55}
+html[data-theme="light"] .v1857-refl{opacity:.5}
+html[data-theme="light"] .v1857-glass{fill-opacity:.18;stroke-opacity:.9}
+html[data-theme="light"] .v1857-spec{opacity:.4}
+html[data-theme="light"] .v1857-facet{fill:#4a5878;opacity:.35}
+html[data-theme="light"] .v1857-rf{filter:none}
+html[data-theme="light"] .v1857-rf[style*="#FFE45C"]{color:#c9a400}
+html[data-theme="light"] .v1857-rf[style*="#FFB703"]{color:#d98c00}
+
 </style>
 </head>
 <body>
@@ -5145,7 +5296,24 @@ body.performance-mode .v1855-count{backdrop-filter:none;-webkit-backdrop-filter:
 
   <!-- WHAT CHANGED: one closed row (18.1). The note for each version is unchanged inside it. -->
   <details id="guide-changes" class="g181-changes">
-  <summary><span class="g181-sum-t">What changed</span><span class="g181-sum-s">v18.5.6 back to 2.0</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+  <summary><span class="g181-sum-t">What changed</span><span class="g181-sum-s">v18.5.7 back to 2.0</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+
+  <details class="g181-ch">
+  <summary><h2 id="guide-v1857">v18.5.7</h2><span class="g181-gist">The cycle map, lit</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+  <div class="section">
+    <p>The cycle map keeps its drawing: every block, line, mark and number is where it was and means what it did. What changed is the light and the motion. The weights, the program, what is saved and what goes to Hermes are unchanged.</p>
+    <ul style="margin-left:18px;line-height:1.6">
+      <li><strong>Weeks done glow.</strong> Each week you have reached has a glow behind it, light and a reflection on the floor under it, and a highlight along the top edge of each block. The floor line is lit in each wave’s colour up to this week, and the line under each wave’s name fills as its weeks are reached.</li>
+      <li><strong>Weeks ahead are glass.</strong> Their blocks are outlines with a faint fill, and they light up as you reach them.</li>
+      <li><strong>Line, tests and this week.</strong> The top-set line is lit. A test done is a white gem, the next test has a ring turning around it, and this week has a beacon that pings.</li>
+      <li><strong>It plays when you look at it.</strong> When the map comes into view, the blocks rise white-hot and cool into their wave’s colour, a spark draws the top-set line up to this week, the gems and the beacon land, and the lens under the map draws in. It plays again whenever the map comes back into view after a few seconds away: another tab, scrolled off, a workout, or the app in the background. Never more than once every 6 seconds.</li>
+      <li><strong>While it is on screen,</strong> a band of light runs up this week’s stack, a glint crosses the white caps and the tests done, a pulse runs along the top-set line and a few embers drift up off the weeks done. They stop when the map is off screen.</li>
+      <li><strong>Tap a week</strong> and the highlight glides across to it.</li>
+      <li><strong>The ring</strong> at the top of the card is now the four waves, each arc lit by its share of sessions done. Together they make the percent inside it, which counts up as the ring fills.</li>
+      <li><strong>Prefer it still?</strong> Performance mode (Settings → UI &amp; Performance) or Reduce Motion on the iPhone shows the map lit but still, with no motion.</li>
+    </ul>
+  </div>
+  </details>
 
   <details class="g181-ch">
   <summary><h2 id="guide-v1856">v18.5.6</h2><span class="g181-gist">No line along the top of the lift card</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -6128,7 +6296,7 @@ body.performance-mode .v1855-count{backdrop-filter:none;-webkit-backdrop-filter:
   //   D13    an AMRAP entry more than 8 reps over its target is confirmed before it is logged.
   //   D14    after a TM cut, another cut for that lift needs a new workout of it that still shows fatigue;
   //          the per-lift gate (lifts[id].tmCutGate) outlives the 50-entry action log, reloads and export/import.
-  const APP_VERSION = '18.5.6';   // also names the export file, the service-worker cache and packets' meta.appVersion
+  const APP_VERSION = '18.5.7';   // also names the export file, the service-worker cache and packets' meta.appVersion
                                   // (14.0.1 and 14.0.2 = 14.0 with the corrections from Hermes's audit and re-audit of
                                   // 2026-10-16; 14.0 and 14.0.1 were never published)
   // v12: longitudinal coaching tunables
@@ -18944,61 +19112,132 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     return { tl, cur, cycle, hist, act, lifts, weeks, gains, liftId:liftId || '' };
   }
   function v17MapSvg(D, o){   // o: { sh, sel, tap, anim, uid }
+    // 18.5.7: the same drawing, lit. Every block, line, mark and number sits where it did and means what it did; the layers
+    // marked v1857 add the light: a glow behind each week reached and its light on the floor, a highlight along each block's
+    // top edge, a white heat that cools into the wave's colour as the map plays, glass for the weeks ahead, a lit filament
+    // for the top set, gems for the tests and a beacon on this week. v1857Mount runs the motion. Nothing here is read back.
     const W = 388, gl = 31, g1 = 5, g2 = 14, sh = o.sh || 172, y0 = 38, gap = 2, N = D.tl.length;
     const bw = Math.floor((W - gl - 12 * g1 - 3 * g2) / 16), xs = D.tl.map((_, i) => gl + i * (bw + g1) + Math.floor(i / 4) * (g2 - g1));
     const U = w => w.sets.reduce((a, x) => a + x.targetReps * x.pctTM, 0) + (w.over ? w.over * w.top : 0);
     const scale = (sh - 18) / Math.max(32, ...D.weeks.map(U)), f = x => (Math.round(x * 10) / 10);
     const sel = Number.isInteger(o.sel) && o.sel >= 0 && o.sel < N ? o.sel : -1, uid = o.uid || 'm';
     const rows = D.act.length, mh = rows * 12 + (rows - 1) * 5, yw = y0 + sh + 7, ym = yw + 18 + 10, H = ym + mh + 2;
+    const edge = (i, side) => side < 0 ? xs[i] - (i ? (i % 4 === 0 ? g2 : g1) / 2 : 3) : xs[i] + bw + (i < N - 1 ? (i % 4 === 3 ? g2 : g1) / 2 : 3);
+    const keyOf = wk => wk.phase === 'deload' ? 'dl' : wk.wave, floor = y0 + sh;
     let s = '', defs = '';
     Object.keys(V17_WAVE).concat('dl').forEach(k => { const c = k === 'dl' ? V17_DELOAD : V17_WAVE[k];
       defs += '<linearGradient id="' + uid + 'g' + k + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>'
-        + '<radialGradient id="' + uid + 'h' + k + '" cx=".5" cy="1" r="1" gradientTransform="translate(.5 1) scale(.56 1) translate(-.5 -1)"><stop offset="0" stop-color="' + c + '" stop-opacity="1"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>'; });
-    // wave headers and the heat under each wave
+        + '<radialGradient id="' + uid + 'h' + k + '" cx=".5" cy="1" r="1" gradientTransform="translate(.5 1) scale(.56 1) translate(-.5 -1)"><stop offset="0" stop-color="' + c + '" stop-opacity="1"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>'
+        + '<radialGradient id="' + uid + 'a' + k + '" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + c + '" stop-opacity=".7"/><stop offset=".45" stop-color="' + c + '" stop-opacity=".28"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>'   // 18.5.7: a week's glow, and its light on the floor
+        + '<linearGradient id="' + uid + 'r' + k + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c + '" stop-opacity=".45"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></linearGradient>'   // 18.5.7: its reflection in the floor
+        + '<radialGradient id="' + uid + 'e' + k + '" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="' + c + '"/><stop offset="1" stop-color="' + c + '" stop-opacity="0"/></radialGradient>'; });   // 18.5.7: an ember
+    defs += '<linearGradient id="' + uid + 'sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".09" stop-color="#fff" stop-opacity=".6"/><stop offset=".2" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+      + '<radialGradient id="' + uid + 'bk" cx=".5" cy=".5" r=".5"><stop offset="0" class="v1857-sky" stop-opacity=".75"/><stop offset="1" class="v1857-sky" stop-opacity="0"/></radialGradient>'
+      + '<radialGradient id="' + uid + 'gw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>';
+    // 18.5.7: each week's blocks, bottom up, as they are drawn (the stacks, their glow and this week's sweep all use them)
+    const B = D.weeks.map(w => {
+      let y = floor; const bl = [];
+      w.sets.forEach(x => { const h = Math.max(2, f(x.targetReps * x.pctTM * scale - gap)); y -= h; bl.push({ y:f(y), h, ramp:x.role === 'ramp' || x.role === 'leadin' }); y -= gap; });
+      let cap = null; if (w.over && w.state !== 'future'){ const h = Math.max(5, f(w.over * w.top * scale - gap)); y -= h; cap = { y:f(y), h }; }
+      return { bl, cap, top:cap ? cap.y : bl.length ? bl[bl.length - 1].y : floor };
+    });
+    // wave headers, the heat under each wave, and the rule under each name: a track, lit through the weeks reached (18.5.7)
     PROGRAM.waves.forEach((wv, wi) => {
-      const x = xs[wi * 4], wd = xs[wi * 4 + 3] + bw - x, c = V17_WAVE[wv], live = wi * 4 <= D.cur, a = wi * 4 + 3 < D.cur ? .30 : live ? .26 : .10;
-      s += '<rect x="' + (x - 14) + '" y="' + f(y0 + sh * .22) + '" width="' + (wd + 28) + '" height="' + f(sh * .78) + '" fill="url(#' + uid + 'h' + wv + ')" opacity="' + a + '"/>';
+      const a0 = wi * 4, x = xs[a0], wd = xs[a0 + 3] + bw - x, c = V17_WAVE[wv], live = a0 <= D.cur, a = a0 + 3 < D.cur ? .30 : live ? .26 : .06;
+      s += '<rect class="v1857-heat" x="' + (x - 14) + '" y="' + f(y0 + sh * .22) + '" width="' + (wd + 28) + '" height="' + f(sh * .78) + '" fill="url(#' + uid + 'h' + wv + ')" opacity="' + a + '"/>';
       s += '<text x="' + x + '" y="14" class="v17m-wave" fill="' + c + '">' + wv + '</text>';   // v17.2: wave names at full strength (dimmed, 8s, 5s and 3s were 3.4, 2.6 and 2.2 to 1); the rule under each still dims for waves ahead
       if (wv in D.gains) s += '<text x="' + (x + wd) + '" y="14" class="v17m-gain" text-anchor="end">' + (D.gains[wv] > 0 ? '+' + v16Wt(D.gains[wv]) : 'held') + '</text>';
-      s += '<rect x="' + x + '" y="21" width="' + wd + '" height="2" rx="1" fill="' + c + '"' + (live ? '' : ' opacity=".38"') + '/>';
+      const lit = D.cur > a0 + 3 ? wd : live ? Math.min(wd, xs[Math.min(D.cur, N - 1)] + bw - x) : 0, dd = ' style="--d:' + (180 + wi * 110) + 'ms"';
+      s += '<rect x="' + x + '" y="21" width="' + wd + '" height="2" rx="1" fill="' + c + '" opacity="' + (live ? .3 : .22) + '"/>';
+      if (lit > 0) s += '<rect class="v1857-rlg" x="' + (x - 1) + '" y="19.5" width="' + f(lit + 2) + '" height="5" rx="2.5" fill="' + c + '"' + dd + '/>'
+        + '<rect class="v1857-rl" x="' + x + '" y="21" width="' + f(lit) + '" height="2" rx="1" fill="' + c + '"' + dd + '/>';
     });
-    s += '<rect x="' + (gl - 2) + '" y="' + (y0 + sh) + '" width="' + (W - gl + 2) + '" height="1" class="v17m-ground"/>';
-    if (sel >= 0) s += '<rect x="' + (xs[sel] - 5) + '" y="' + (y0 - 6) + '" width="' + (bw + 10) + '" height="' + (H - y0 + 10) + '" rx="10" class="v17m-band"/>';
+    s += '<rect x="' + (gl - 2) + '" y="' + floor + '" width="' + (W - gl + 2) + '" height="1" class="v17m-ground"/>';
+    D.weeks.forEach((w, i) => {   // 18.5.7: the floor, lit under each week reached
+      if (w.state === 'future') return;
+      s += '<rect class="v1857-gnd" x="' + f(edge(i, -1)) + '" y="' + (floor - .25) + '" width="' + f(edge(i, 1) - edge(i, -1)) + '" height="1.5" fill="' + v17Col(w.wk) + '" style="--d:' + (i * 34 + 200) + 'ms"/>';
+    });
+    // the week band; 18.5.7: in a group that glides it to a tapped week (v1857Glide). The rect is as it was (v1852Stack lengthens it)
+    if (sel >= 0) s += '<g class="v1857-band" data-sel="' + sel + '" data-x="' + (xs[sel] - 5) + '"><rect x="' + (xs[sel] - 5) + '" y="' + (y0 - 6) + '" width="' + (bw + 10) + '" height="' + (H - y0 + 10) + '" rx="10" class="v17m-band"/></g>';
+    D.weeks.forEach((w, i) => {   // 18.5.7: a glow behind each week reached, and its light on the floor
+      if (w.state === 'future') return;
+      const k = keyOf(w.wk), top = B[i].top, d = ' style="--d:' + (i * 34 + 260) + 'ms"';
+      s += '<rect class="v1857-aura' + (w.state === 'now' ? ' now' : '') + '" x="' + (xs[i] - 9) + '" y="' + f(top - 16) + '" width="' + (bw + 18) + '" height="' + f(floor - top + 20) + '" fill="url(#' + uid + 'a' + k + ')"' + d + '/>'
+        + '<ellipse class="v1857-pool" cx="' + f(xs[i] + bw / 2) + '" cy="' + (floor + .5) + '" rx="' + f(bw * 1.05) + '" ry="3.4" fill="url(#' + uid + 'a' + k + ')"' + d + '/>'
+        + '<rect class="v1857-refl" x="' + xs[i] + '" y="' + (floor + 1.5) + '" width="' + bw + '" height="6.5" rx="2.5" fill="url(#' + uid + 'r' + k + ')"' + d + '/>';
+    });
     // stacks
     D.weeks.forEach((w, i) => {
-      const c = v17Col(w.wk), key = w.wk.phase === 'deload' ? 'dl' : w.wk.wave, fut = w.state === 'future'; let y = y0 + sh, g = '';
-      w.sets.forEach(x => {
-        const h = Math.max(2, f(x.targetReps * x.pctTM * scale - gap)); y -= h;
-        if (x.role === 'ramp' || x.role === 'leadin'){
-          g += h >= 6 ? '<rect x="' + (xs[i] + .75) + '" y="' + f(y + .75) + '" width="' + (bw - 1.5) + '" height="' + f(h - 1.5) + '" rx="2.5" fill="none" stroke="' + c + '" stroke-width="1.5" opacity="' + (fut ? .28 : .62) + '"/>'
-            : '<rect x="' + xs[i] + '" y="' + f(y) + '" width="' + bw + '" height="' + h + '" rx="1.5" fill="' + c + '" opacity="' + (fut ? .28 : .62) + '"/>';
+      const c = v17Col(w.wk), key = keyOf(w.wk), fut = w.state === 'future', x = xs[i]; let g = '', hot = '';
+      B[i].bl.forEach(b => {
+        const y = b.y, h = b.h;
+        if (b.ramp){
+          g += h >= 6 ? '<rect x="' + (x + .75) + '" y="' + f(y + .75) + '" width="' + (bw - 1.5) + '" height="' + f(h - 1.5) + '" rx="2.5" fill="none" stroke="' + c + '" stroke-width="1.5" opacity="' + (fut ? .28 : .62) + '"/>'
+            : '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="1.5" fill="' + c + '" opacity="' + (fut ? .28 : .62) + '"/>';
+        } else if (fut){   // 18.5.7: a week ahead is glass, lit when it is reached
+          g += '<rect class="v1857-glass" x="' + (x + .5) + '" y="' + f(y + .5) + '" width="' + (bw - 1) + '" height="' + f(Math.max(1, h - 1)) + '" rx="' + (h >= 5 ? 3 : 1) + '" fill="' + c + '" stroke="' + c + '"/>';
         } else {
-          g += '<rect x="' + xs[i] + '" y="' + f(y) + '" width="' + bw + '" height="' + h + '" rx="' + (h >= 5 ? 3.5 : 1.5) + '" fill="' + c + '"' + (fut ? ' opacity=".32"' : '') + '/>';
-          if (!fut && h >= 5) g += '<rect x="' + xs[i] + '" y="' + f(y) + '" width="' + bw + '" height="' + h + '" rx="3.5" fill="url(#' + uid + 'g' + key + ')"/>';
+          const rx = h >= 5 ? 3.5 : 1.5;
+          g += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="' + rx + '" fill="' + c + '"/>';
+          if (h >= 5) g += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="3.5" fill="url(#' + uid + 'g' + key + ')"/>';
+          if (h >= 6) g += '<rect class="v1857-spec" x="' + (x + 2) + '" y="' + f(y + 1) + '" width="' + (bw - 4) + '" height="1.2" rx=".6"/>';   // 18.5.7: light along the top edge
+          hot += '<rect x="' + x + '" y="' + y + '" width="' + bw + '" height="' + h + '" rx="' + rx + '"/>';
         }
-        y -= gap;
       });
-      if (w.over && !fut){ const h = Math.max(5, f(w.over * w.top * scale - gap)); y -= h; g += '<rect class="v17m-cap" x="' + xs[i] + '" y="' + f(y) + '" width="' + bw + '" height="' + h + '" rx="3.5"/>'; }
+      const cp = B[i].cap;
+      if (cp){ g += '<rect class="v17m-cap" x="' + x + '" y="' + cp.y + '" width="' + bw + '" height="' + cp.h + '" rx="3.5"/>'; hot += '<rect x="' + x + '" y="' + cp.y + '" width="' + bw + '" height="' + cp.h + '" rx="3.5"/>'; }
+      if (hot) g += '<g class="v1857-hot" style="--dh:' + (i * 34 + 200) + 'ms">' + hot + '</g>';   // 18.5.7: white heat, cooling into the colour as the map plays
       s += '<g class="v17m-stack' + (w.state === 'now' ? ' now' : '') + '" style="--d:' + (i * 34) + 'ms;color:' + c + '">' + g + '</g>';
     });
-    // the top set, one level a week
+    // 18.5.7: this week's stack, a band of light running up it now and then
+    const nw = D.cur < N ? D.cur : -1, nb = nw >= 0 ? B[nw].bl.filter(b => !b.ramp) : [];
+    if (nb.length){
+      const top = B[nw].top, cp = B[nw].cap;
+      defs += '<clipPath id="' + uid + 'nc">' + nb.map(b => '<rect x="' + xs[nw] + '" y="' + b.y + '" width="' + bw + '" height="' + b.h + '" rx="3.5"/>').join('') + (cp ? '<rect x="' + xs[nw] + '" y="' + cp.y + '" width="' + bw + '" height="' + cp.h + '" rx="3.5"/>' : '') + '</clipPath>';
+      s += '<g clip-path="url(#' + uid + 'nc)"><rect class="v1857-sweep" x="' + (xs[nw] - 1) + '" y="' + top + '" width="' + (bw + 2) + '" height="' + f(floor - top) + '" fill="url(#' + uid + 'sw)"/></g>';
+    }
+    // 18.5.7: embers drifting up off the weeks done (the same ones each time the map is drawn)
+    let seed = (D.cycle * 7919 + D.cur * 104729) >>> 0, em = '';
+    const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    D.weeks.forEach((w, i) => {
+      if (w.state !== 'done') return;
+      for (let j = 0, k = i >= D.cur - 4 ? 2 : 1; j < k; j++){
+        const cx = xs[i] + 1.5 + rnd() * (bw - 3), cy = B[i].top + 2 + rnd() * 12, r = 2.2 + rnd() * 2, v = 1 + Math.floor(rnd() * 3);
+        em += '<circle class="v1857-em e' + v + '" cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(r) + '" fill="url(#' + uid + 'e' + keyOf(w.wk) + ')" style="animation-duration:' + (3.6 + rnd() * 2.8).toFixed(2) + 's;animation-delay:' + (1.4 + rnd() * 5).toFixed(2) + 's"/>';
+      }
+    });
+    if (em) s += '<g class="v1857-embers">' + em + '</g>';
+    // the top set, one level a week; 18.5.7: a lit filament, drawn by a spark, with a pulse along it now and then
     const ly = p => sh - 5 - (p - .50) / .40 * (sh - 36), ys = D.weeks.map(w => y0 + ly(w.top));
-    const edge = (i, side) => side < 0 ? xs[i] - (i ? (i % 4 === 0 ? g2 : g1) / 2 : 3) : xs[i] + bw + (i < N - 1 ? (i % 4 === 3 ? g2 : g1) / 2 : 3);
     const path = (a, b) => { let d = 'M' + f(edge(a, -1)) + ' ' + f(ys[a]); for (let i = a; i <= b; i++){ d += ' H' + f(edge(i, 1)); if (i < b) d += ' V' + f(ys[i + 1]); } return d; };
-    const last = Math.min(D.cur, N - 1);
-    s += '<path d="' + path(0, N - 1) + '" class="v17m-halo"/>';
-    if (last < N - 1) s += '<path d="M' + f(edge(last, 1)) + ' ' + f(ys[last]) + ' V' + f(ys[last + 1]) + path(last + 1, N - 1).replace(/^M[\d.]+ [\d.]+/, '') + '" class="v17m-fut"/>';
-    s += '<path d="' + path(0, last) + '" class="v17m-line" pathLength="1"/>';
+    const last = Math.min(D.cur, N - 1), dl = path(0, last);
+    const dfut = last < N - 1 ? 'M' + f(edge(last, 1)) + ' ' + f(ys[last]) + ' V' + f(ys[last + 1]) + path(last + 1, N - 1).replace(/^M[\d.]+ [\d.]+/, '') : '';
+    s += '<path d="' + dl + '" class="v17m-halo" pathLength="1"/>' + (dfut ? '<path d="' + dfut + '" class="v17m-halo fut"/>' : '');   // 18.5.7: in two parts, so the one under the weeks reached draws with the line (it was one path over all sixteen)
+    if (dfut) s += '<path d="' + dfut + '" class="v17m-fut"/>';
+    s += '<path d="' + dl + '" class="v1857-lglow" pathLength="1"/>';
+    s += '<path d="' + dl + '" class="v17m-line" pathLength="1"/>';
+    s += '<path d="' + dl + '" class="v1857-spark g" pathLength="1"/><path d="' + dl + '" class="v1857-spark" pathLength="1"/>'
+      + '<path d="' + dl + '" class="v1857-pulse g" pathLength="1"/><path d="' + dl + '" class="v1857-pulse" pathLength="1"/>';
     const nextTest = D.tl.findIndex((x, k) => k >= D.cur && x.phase === 'realization');   // v17.2: the test the line under the map talks about
+    const glints = []; let gem = 0;
     D.weeks.forEach((w, i) => {
       const cx = xs[i] + bw / 2, y = ys[i];
       if (w.wk.phase === 'realization'){
-        const done = i < D.cur, nxt = i === nextTest, r = nxt ? 5.4 : 4.6;   // v17.2: the next test is ringed in its wave's colour
-        s += '<path d="M' + f(cx) + ' ' + f(y - r) + ' L' + f(cx + r) + ' ' + f(y) + ' L' + f(cx) + ' ' + f(y + r) + ' L' + f(cx - r) + ' ' + f(y) + ' Z" class="v17m-test' + (done ? ' done' : '') + (nxt ? ' next" style="stroke:' + v17Col(w.wk) : '') + '"/>';
+        const done = i < D.cur, nxt = i === nextTest, r = nxt ? 5.4 : 4.6, c = v17Col(w.wk);   // v17.2: the next test is ringed in its wave's colour
+        s += '<g class="v1857-gem" style="--d:' + (1050 + gem++ * 90) + 'ms">'   // 18.5.7: a gem; a test done shines, the next one is circled
+          + (done ? '<circle class="v1857-gemglow" cx="' + f(cx) + '" cy="' + f(y) + '" r="12" fill="url(#' + uid + 'gw)"/>' : '')
+          + (nxt ? '<circle class="v1857-orbit" cx="' + f(cx) + '" cy="' + f(y) + '" r="9.5" style="stroke:' + c + '"/>' : '')
+          + '<path d="M' + f(cx) + ' ' + f(y - r) + ' L' + f(cx + r) + ' ' + f(y) + ' L' + f(cx) + ' ' + f(y + r) + ' L' + f(cx - r) + ' ' + f(y) + ' Z" class="v17m-test' + (done ? ' done' : '') + (nxt ? ' next" style="stroke:' + c : '') + '"/>'
+          + (done ? '<path class="v1857-facet" d="M' + f(cx) + ' ' + f(y - r) + ' L' + f(cx + r) + ' ' + f(y) + ' L' + f(cx) + ' ' + f(y + r) + ' Z"/>' : '') + '</g>';
+        if (done) glints.push([cx + 3.6, y - 3.8]);
         s += '<text x="' + f(cx - 8) + '" y="' + f(y - 10) + '" class="v17m-peak' + (done ? ' done' : '') + (nxt ? ' next' : '') + '">' + (D.liftId ? v17Num(w.topW) : Math.round(w.top * 100) + '%') + '</text>';
-      } else if (i === D.cur) s += '<circle cx="' + f(cx) + '" cy="' + f(y) + '" r="5" class="v17m-now"/>';
+      } else if (i === D.cur) s += '<g class="v1857-beacon"><circle class="v1857-bglow" cx="' + f(cx) + '" cy="' + f(y) + '" r="14" fill="url(#' + uid + 'bk)"/><circle class="v1857-ping" cx="' + f(cx) + '" cy="' + f(y) + '" r="5"/>'
+        + '<circle cx="' + f(cx) + '" cy="' + f(y) + '" r="5" class="v17m-now"/></g>';   // 18.5.7: a beacon, with a ping now and then
     });
     s += '<text x="' + (gl - 5) + '" y="' + f(ys[0] + 4) + '" class="v17m-axis" text-anchor="end">' + (D.liftId ? v17Num(D.weeks[0].topW) : Math.round(D.weeks[0].top * 100) + '%') + '</text>';
+    // 18.5.7: a glint that runs across the white caps and the tests done, left to right, now and then
+    D.weeks.forEach((w, i) => { if (B[i].cap) glints.push([xs[i] + bw - 1, B[i].cap.y + .5]); });
+    if (glints.length) s += '<g class="v1857-glints">' + glints.sort((a, b) => a[0] - b[0]).map(p => '<g transform="translate(' + f(p[0]) + ' ' + f(p[1]) + ')"><path class="v1857-glint" d="M0 -5.4C.55 -.55 .55 -.55 5.4 0C.55 .55 .55 .55 0 5.4C-.55 .55 -.55 .55 -5.4 0C-.55 -.55 -.55 -.55 0 -5.4Z" style="animation-delay:' + (2.2 + p[0] / W * .9).toFixed(2) + 's"/></g>').join('') + '</g>';
     // week numbers and the sessions
     D.tl.forEach((_, i) => { s += '<text x="' + f(xs[i] + bw / 2) + '" y="' + (yw + 12) + '" text-anchor="middle" class="v17m-wk' + (i === sel ? ' on' : '') + '">' + (i + 1) + '</text>'; });
     D.act.forEach((l, r) => {
@@ -19006,7 +19245,9 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
       s += '<text x="' + (gl - 6) + '" y="' + (yy + 10) + '" class="v17m-code" text-anchor="end">' + (V17_CODE[l.id] || escapeHtml(l.name.slice(0, 2).toUpperCase())) + '</text>';
       D.tl.forEach((wk, i) => {
         const st = v17StateOf(D.tl, D.cur, D.hist, i, l.id), c = v17Col(wk), on = !D.liftId || D.liftId === l.id;
-        s += '<rect x="' + xs[i] + '" y="' + yy + '" width="' + bw + '" height="12" rx="4" class="v17m-s ' + st + '"' + (st === 'done' ? ' style="fill:' + c + '"' : '') + (on ? '' : ' opacity=".35"') + '/>';
+        const pill = '<rect x="' + xs[i] + '" y="' + yy + '" width="' + bw + '" height="12" rx="4" class="v17m-s ' + st + '"' + (st === 'done' ? ' style="fill:' + c + '"' : '') + (on ? '' : ' opacity=".35"') + '/>';
+        s += st !== 'done' ? pill : '<g class="v1857-sp" style="--d:' + (380 + i * 34 + r * 45) + 'ms">' + pill   // 18.5.7: a session done lights up as the map plays
+          + (on ? '<rect x="' + xs[i] + '" y="' + yy + '" width="' + bw + '" height="12" rx="4" fill="url(#' + uid + 'g' + keyOf(wk) + ')"/>' : '') + '</g>';
       });
     });
     // week buttons over the drawing (Program): real buttons, so they take a tap, a key press and a screen reader; each carries the week's full description
@@ -19027,6 +19268,83 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     const svg = '<svg class="v17-map' + (o.anim ? ' anim' : '') + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escapeHtml(label) + '"><defs>' + defs + '</defs>' + s + '</svg>';
     return taps ? '<div class="v17-mapwrap">' + svg + taps + '</div>' : svg;
   }
+  /* ═══════════════ Juggernaut 18.5.7: the cycle map's motion ═══════════════
+     Display only. Each map (Home 'hm', Program 'pg') and Home's ring ('hmring') plays its entrance when it comes into
+     view: the first time, and again once it has been away for 2.5 s or more (another screen, scrolled off, a workout, the
+     app in the background), at most once in 6 s. Until then it waits at the first frame (.v1857-arm), so it never jumps.
+     While on screen a few small effects run (.v1857-on); off screen they stop. A tapped week's band glides to it.
+     Performance mode and Reduce Motion show the map lit but still: no entrance and no effects. */
+  const V1857_AWAY = 2500, V1857_GAP = 6000, V1857_RUN = 2700;
+  const _v1857 = {};
+  let _v1857Io = null;
+  function v1857Calm(){ return !!(document.body && document.body.classList.contains('performance-mode')) || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function v1857Els(st){   // the map, and the tiers drawn under it in its columns (18.5.2), which play with it
+    const el = st.el, stack = el && el.closest ? el.closest('.v1852-stack') : null, low = stack ? stack.querySelector('.v1852-low') : null;
+    return low ? [el, low] : el ? [el] : [];
+  }
+  function v1857Play(uid){
+    const st = _v1857[uid]; if (!st || !st.el || !st.el.isConnected) return;
+    st.armed = false; st.playAt = Date.now();
+    const els = v1857Els(st);
+    els.forEach(e => e.classList.remove('anim', 'v1857-arm'));
+    void st.el.getBoundingClientRect();   // so the entrance starts again from its first frame
+    els.forEach(e => e.classList.add('anim'));
+    if (uid === 'hmring') v1857Count(st.el);
+    clearTimeout(st.done); st.done = setTimeout(() => v1857Els(st).forEach(e => e.classList.remove('anim')), V1857_RUN);
+  }
+  function v1857Arm(uid){
+    const st = _v1857[uid]; if (!st || v1857Calm() || !_v1857Io) return;
+    const wait = st.playAt + V1857_GAP - Date.now();
+    if (wait > 0){ clearTimeout(st.away); st.away = setTimeout(() => { if (!st.inView) v1857Arm(uid); }, wait + 50); return; }   // played under 6 s ago: try again then, if it is still away
+    st.armed = true; clearTimeout(st.done);
+    if (st.el && st.el.isConnected) v1857Els(st).forEach(e => { e.classList.remove('anim'); e.classList.add('v1857-arm'); });
+  }
+  function v1857Seen(entries){
+    entries.forEach(e => {
+      const st = _v1857[e.target.getAttribute('data-v1857')]; if (!st || st.el !== e.target) return;   // a drawing already replaced
+      const vis = e.isIntersecting && e.intersectionRatio >= .12;
+      if (vis === st.inView) return;
+      st.inView = vis; clearTimeout(st.away);
+      v1857Els(st).forEach(x => x.classList.toggle('v1857-on', vis));
+      if (vis){ if (st.armed && !v1857Calm()) v1857Play(st.uid); }
+      else st.away = setTimeout(() => { if (!st.inView) v1857Arm(st.uid); }, V1857_AWAY);
+    });
+  }
+  function v1857Glide(st, el){   // the week band slides from the week it was on to the one tapped
+    const g = el.querySelector ? el.querySelector('.v1857-band') : null;
+    const sel = g ? Number(g.getAttribute('data-sel')) : null, x = g ? Number(g.getAttribute('data-x')) : null, px = st.x, ps = st.sel;
+    st.sel = sel; st.x = x;
+    if (!g || ps === null || ps === sel || !Number.isFinite(px) || !Number.isFinite(x) || v1857Calm()) return;
+    g.style.transition = 'none'; g.style.transform = 'translateX(' + (px - x) + 'px)';
+    void g.getBoundingClientRect();
+    g.style.transition = 'transform .36s cubic-bezier(.2,.9,.25,1)'; g.style.transform = '';
+  }
+  function v1857Count(ring){   // the ring's percent counts up as its arcs fill
+    const sp = ring.querySelector('span'), to = sp ? parseInt(sp.textContent, 10) : NaN;
+    if (!Number.isFinite(to) || to <= 0 || typeof requestAnimationFrame !== 'function') return;
+    const t0 = performance.now(), step = t => { if (!sp.isConnected) return; const p = Math.min(1, (t - t0) / 1000); sp.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + '%'; if (p < 1) requestAnimationFrame(step); };
+    sp.textContent = '0%'; requestAnimationFrame(step);
+  }
+  function v1857Mount(uid, el){   // after each drawing: the new element takes over its map's state
+    if (!el) return;
+    const st = _v1857[uid] || (_v1857[uid] = { uid, el:null, inView:false, armed:true, playAt:0, sel:null, x:null });
+    if (!_v1857Io && typeof IntersectionObserver === 'function') _v1857Io = new IntersectionObserver(v1857Seen, { threshold:[0, .12, .3], rootMargin:'0px 0px -110px 0px' });   // the bottom bar covers the last ~110 px
+    if (st.el && st.el !== el && _v1857Io) _v1857Io.unobserve(st.el);
+    st.el = el; el.setAttribute('data-v1857', uid);
+    if (!_v1857Io || v1857Calm()) st.armed = false;
+    const els = v1857Els(st);
+    if (st.armed) els.forEach(e => e.classList.add('v1857-arm'));
+    if (st.inView) els.forEach(e => e.classList.add('v1857-on'));   // redrawn on screen (a week tapped): the effects carry on, no replay
+    v1857Glide(st, el);
+    if (_v1857Io) _v1857Io.observe(el);
+  }
+  document.addEventListener('visibilitychange', () => {   // back from another app: the entrance again
+    Object.keys(_v1857).forEach(uid => {
+      const st = _v1857[uid];
+      if (document.hidden){ if (st.inView) v1857Arm(uid); }
+      else if (st.inView && st.armed && !v1857Calm()) v1857Play(uid);
+    });
+  });
   function v17MapKey(D){   // v17.2: only the marks that are on the map. White caps appear with the first reps over the plan, "+ lb" with the first test
     const caps = !D || D.weeks.some(w => w.over > 0), gains = !D || Object.keys(D.gains).length > 0;
     return '<div class="v17-key"><span><i class="k-set"></i>One block, one set</span>' + (caps ? '<span><i class="k-cap"></i>Reps you added over the plan</span>' : '')
@@ -19058,6 +19376,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     v17Once('homeMap', sig, () => {
       box.innerHTML = v185CycleHtml(D, 'hm', sel);
       _v17Anim = false;
+      v1857Mount('hm', box.querySelector('svg.v17-map')); v1857Mount('hmring', box.querySelector('.v185-ring'));   // 18.5.7: the entrance plays when the map is in view
     });
   }
 
@@ -19201,8 +19520,9 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
       const total = N * D.act.length, done = D.tl.reduce((a, _, i) => a + D.act.filter(l => v17StateOf(D.tl, D.cur, D.hist, i, l.id) === 'done').length, 0);
       host.innerHTML = '<div class="v17-slab-h"><div><h2>Sixteen weeks, four waves</h2><p>' + done + ' of ' + total + ' sessions done' + (D.liftId ? ', weights for ' + escapeHtml((getLiftMeta(D.liftId) || {}).name || D.liftId).toLowerCase() : '') + '</p></div></div>'
         + '<div class="v17-seg" role="group" aria-label="Lift shown on the map">' + [['', 'All']].concat(D.act.map(l => [l.id, V17_SHORT[l.id] || l.name])).map(x => '<button type="button" data-v17="maplift:' + x[0] + '" aria-pressed="' + (x[0] === D.liftId) + '">' + escapeHtml(x[1]) + '</button>').join('') + '</div>'
-        + v17MapSvg(D, { sel, sh:204, tap:true, anim:_v17AnimPg, uid:'pg' }) + v17MapKey(D).replace('Top set, % of TM', D.liftId ? 'Top set, ' + units : 'Top set, % of TM');
+        + v17MapSvg(D, { sel, sh:204, tap:true, anim:false, uid:'pg' }) + v17MapKey(D).replace('Top set, % of TM', D.liftId ? 'Top set, ' + units : 'Top set, % of TM');   // 18.5.7: the entrance is played by v1857Mount, in view
       _v17AnimPg = false;
+      v1857Mount('pg', host.querySelector('svg.v17-map'));
     });
     if (wh) v17Once('pgWeek', JSON.stringify([sel, D.cur, state.settings.restMatrix || 0]), () => {
       const wk = D.tl[sel], def = getPhaseDef(wk.wave, wk.phase), key = wk.wave + '_' + wk.phase, rmx = state.settings.restMatrix?.[key];
@@ -22356,11 +22676,11 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
         s += '<line class="v1852-whisk" x1="' + f(G.cx(i)) + '" y1="' + f(Y(w.readyHigh.v)) + '" x2="' + f(G.cx(i)) + '" y2="' + f(Y(w.readyLow.v)) + '"/>';
       d += (prev === i - 1 ? ' L' : ' M') + f(G.cx(i)) + ' ' + f(Y(w.ready)); prev = i;   // the line stops at a week with no check-in
     });
-    if (d) s += '<path class="v1852-ln sky" d="' + d.trim() + '"/>';
+    if (d) s += '<path class="v1857-lg sky" d="' + d.trim() + '" pathLength="1"/><path class="v1852-ln sky" d="' + d.trim() + '" pathLength="1"/>';   // 18.5.7: lit, and drawn as the map plays
     X.weeks.forEach((w, i) => {
       if (w.ready === null) return;
       const z = v1852Zone(w.readyLow.v), zc = (z === 'hi' && w.ready < 23) ? 'mid' : z;
-      s += '<circle class="v1852-dot ' + zc + (i === sel ? ' on' : '') + '" cx="' + f(G.cx(i)) + '" cy="' + f(Y(w.ready)) + '" r="' + (i === sel ? 4.4 : 2.9) + '"/>';
+      s += '<circle class="v1852-dot ' + zc + (i === sel ? ' on' : '') + '" cx="' + f(G.cx(i)) + '" cy="' + f(Y(w.ready)) + '" r="' + (i === sel ? 4.4 : 2.9) + '" style="--d:' + (650 + i * 45) + 'ms"/>';
     });
     const w = X.weeks[sel];
     if (w && w.ready !== null){
@@ -22392,7 +22712,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     });
     const path = (a, b) => { let d = 'M' + f(G.edge(a, -1)) + ' ' + f(ys[a]); for (let i = a; i <= b; i++){ d += ' H' + f(G.edge(i, 1)); if (i < b) d += ' V' + f(ys[i + 1]); } return d; };
     const last = Math.min(D.cur, N - 1);
-    s += '<path class="v1852-ln mint" d="' + path(0, last) + '"/>';
+    s += '<path class="v1857-lg mint" d="' + path(0, last) + '" pathLength="1"/><path class="v1852-ln mint" d="' + path(0, last) + '" pathLength="1"/>';   // 18.5.7: lit, and drawn as the map plays
     if (last < N - 1) s += '<path class="v1852-ln fut" d="M' + f(G.edge(last, 1)) + ' ' + f(ys[last]) + ' V' + f(ys[last + 1]) + path(last + 1, N - 1).replace(/^M[\d.]+ [\d.]+/, '') + '"/>';
     if (dia.length > 1) s += '<path class="v1852-ln link" d="M' + dia.map(x => f(G.cx(x.i)) + ' ' + f(Y(x.v))).join(' L') + '"/>';
     dia.forEach(x => {
@@ -22412,7 +22732,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
   }
   function v1852LensBars(D, X, sel, G, o){   // o: { vals, plan, top, cls, ticks:[[value, label]], band:[lo, hi, label], fmt }
     const yt = V1852_YT, yb = V1852_YB, f = v1852F, wd = G.x1 - G.x0, Y = v => yb - Math.min(v, o.top) / o.top * (yb - yt);
-    let s = '';
+    let s = '<defs><linearGradient id="v1857lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient></defs>';   // 18.5.7: the bars' gloss, as the map's blocks have
     if (o.band) s += '<rect class="v1852-wr" x="' + G.x0 + '" y="' + f(Y(o.band[1])) + '" width="' + wd + '" height="' + f(Y(o.band[0]) - Y(o.band[1])) + '"/>'
       + '<text class="v1852-zt mid" x="' + (G.x1 - 4) + '" y="' + f(Y(o.band[1]) + 10) + '" text-anchor="end">' + o.band[2] + '</text>';
     o.ticks.forEach(t => {
@@ -22421,7 +22741,8 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     });
     X.weeks.forEach((w, i) => {
       const v = o.vals[i] || 0, p = o.plan[i] || 0, c = o.cls + (w.wk.phase === 'deload' ? ' dl' : ''), past = i < D.cur;
-      if (v > 0) s += '<rect class="v1852-bar ' + c + (i === sel ? ' on' : '') + '" x="' + G.xs[i] + '" y="' + f(Y(v)) + '" width="' + G.bw + '" height="' + f(Math.max(2, yb - Y(v))) + '" rx="3.5"/>';
+      if (v > 0) s += '<rect class="v1852-bar ' + c + (i === sel ? ' on' : '') + '" x="' + G.xs[i] + '" y="' + f(Y(v)) + '" width="' + G.bw + '" height="' + f(Math.max(2, yb - Y(v))) + '" rx="3.5" style="--d:' + (i * 34 + 250) + 'ms"/>'   // 18.5.7: --d, the bars rise as the map plays
+        + '<rect class="v1857-bg" x="' + G.xs[i] + '" y="' + f(Y(v)) + '" width="' + G.bw + '" height="' + f(Math.max(2, yb - Y(v))) + '" rx="3.5" fill="url(#v1857lb)" style="--d:' + (i * 34 + 250) + 'ms"/>';   // its own class: a count of .v1852-bar still finds one per week
       if (p > 0 && past) s += '<rect class="v1852-tick" x="' + (G.xs[i] - 1.5) + '" y="' + f(Y(p) - .9) + '" width="' + (G.bw + 3) + '" height="1.8" rx=".9"/>';   // a week behind: the plan as a tick
       if (p > 0 && !past) s += '<rect class="v1852-plan ' + c + '" x="' + (G.xs[i] + .65) + '" y="' + f(Y(p) + .65) + '" width="' + (G.bw - 1.3) + '" height="' + f(Math.max(2, yb - Y(p) - 1.3)) + '" rx="3.5"/>';   // this week and ahead: the plan as an outline
     });
@@ -22777,7 +23098,16 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     const sel = (Number.isInteger(rawSel) && rawSel >= 0 && rawSel < S.N) ? rawSel : Math.max(0, S.N - 1);
     const units = escapeHtml(unitLabel());
     const C = 2 * Math.PI * 19;
-    const dashOff = (C * (1 - S.pctComplete / 100)).toFixed(2);
+    // 18.5.7: the ring is the four waves, clockwise from the top, each arc lit by the share of that wave's sessions done
+    // (every lift, as the percent inside it counts them; the arcs add up to that percent)
+    const q = C / 4, seg = q - 6.5;
+    const ringArcs = PROGRAM.waves.map((wv, k) => {
+      let dn = 0;
+      for (let j = k * 4; j < k * 4 + 4 && j < S.N; j++) D.act.forEach(l => { if (v17StateOf(D.tl, D.cur, D.hist, j, l.id) === 'done') dn++; });
+      const lit = D.act.length ? seg * dn / (4 * D.act.length) : 0, off = (-(k * q + 3.25)).toFixed(2);
+      return '<circle class="v1857-rt" cx="22" cy="22" r="19" stroke-dasharray="' + seg.toFixed(2) + ' ' + (C - seg).toFixed(2) + '" stroke-dashoffset="' + off + '"/>'
+        + (lit > .2 ? '<circle class="v1857-rf" cx="22" cy="22" r="19" stroke-dasharray="' + lit.toFixed(2) + ' ' + (C - lit).toFixed(2) + '" stroke-dashoffset="' + off + '" style="color:' + V17_WAVE[wv] + ';--d:' + (k * 150) + 'ms"/>' : '');
+    }).join('');
 
     const streakLabel = S.streak > 0
       ? ('🔥 ' + S.streak + '-wk streak · ' + S.paceText)
@@ -22789,7 +23119,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
         + '<p class="v185-sub">' + (D.cur >= S.N ? 'Complete' : 'Week ' + (D.cur + 1) + ' of ' + S.N) + ' · ' + S.done + '/' + S.total + ' sessions' + (S.estStr ? ' · Est. ' + escapeHtml(S.estStr) : '') + '</p>'
       + '</div>'
       + '<div class="v185-ring" role="img" aria-label="Cycle completion ' + S.pctComplete + ' percent">'
-        + '<svg viewBox="0 0 44 44" aria-hidden="true"><circle class="v185-ring-bg" cx="22" cy="22" r="19"/><circle class="v185-ring-fg" cx="22" cy="22" r="19" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + dashOff + '"/></svg>'
+        + '<svg viewBox="0 0 44 44" aria-hidden="true">' + ringArcs + '</svg>'
         + '<span>' + S.pctComplete + '%</span>'
       + '</div>'
       + '</div>';
@@ -22822,7 +23152,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     const keyHtml = v1852Key(X, v17MapKey(D).replace('Top set, % of TM', D.liftId ? ('Top set, ' + units) : 'Top set, % of TM'));
     return hdr + strip + ctrl
       + v1852Readout(D, X, sel, lens)
-      + v1852Stack(D, X, sel, lens, v17MapSvg(D, { sel, tap:true, home:true, anim:_v17Anim, uid }))
+      + v1852Stack(D, X, sel, lens, v17MapSvg(D, { sel, tap:true, home:true, anim:false, uid }))   // 18.5.7: the entrance is played by v1857Mount, in view
       + v1852Thumb(S, sel)
       + keyHtml
       + v185WeekDetail(D, sel, X)
