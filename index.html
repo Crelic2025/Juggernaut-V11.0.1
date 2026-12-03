@@ -4448,7 +4448,7 @@ html[data-theme="light"]:where(:not(.v1859-plain)) #dashboardCard.v18-on{--v1859
 
 /* the card: the wave's light behind the weight, a little blue under Start */
 html:not([data-theme="light"]):where(:not(.v1859-plain)) #dashboardCard.v18-on{
-  background:radial-gradient(330px 210px at 20% 100px, color-mix(in srgb, var(--v1859-wc) 15%, transparent), transparent 72%),
+  background:radial-gradient(330px 210px at 20% 100px, color-mix(in srgb, var(--v1859-gc, var(--v1859-wc)) 15%, transparent), transparent 72%),
              radial-gradient(400px 220px at 80% calc(100% - 20px), rgba(41,98,245,.13), transparent 72%),
              linear-gradient(180deg, #0E1425 0%, #0A0F1B 100%);
   box-shadow:inset 0 0 0 1px var(--line), 0 26px 50px -30px rgba(0,0,0,.95)}
@@ -4569,6 +4569,46 @@ html:not([data-theme="light"]):where(:not(.v1859-plain)) #dashboardCard.v18-on .
 @keyframes v1859sheen2{0%{opacity:0;transform:translateX(-130%) skewX(-18deg)}2%{opacity:1}13%{opacity:1;transform:translateX(330%) skewX(-18deg)}14%,100%{opacity:0;transform:translateX(330%) skewX(-18deg)}}
 @keyframes v1859ping{0%{opacity:.75;transform:scale(1)}70%,100%{opacity:0;transform:scale(3.4)}}
 @keyframes v1859spin{to{--v1859-a:360deg}}
+
+/* 18.5.9 r3: Glow behind today's weight, off (Settings > UI & Performance; this device only). The light behind the big
+   weight goes: the wave's light in the card's background, the glow behind the digits and the white flash as they land.
+   The lit digits, the motion and the rest of the card stay. Only while Card effects is on: off, there is no glow to take away. */
+html:is(.v1859-noglow, .v1859-lights):not(.v1859-plain) #dashboardCard.v18-on{--v1859-gc:transparent}   /* r4: also while Weight lights is on (the box takes its place) */
+html:is(.v1859-noglow, .v1859-lights):not(.v1859-plain) #dashboardCard.v18-on .v18-load-n::before,
+html:is(.v1859-noglow, .v1859-lights):not(.v1859-plain) #dashboardCard.v18-on .v18-load-n::after{content:none}
+
+/* 18.5.9 r4: Weight lights (Settings > UI & Performance; this device only). A box round today's weight in the colour of the week's
+   phase; with the card's entrance a light runs once round it, and a blue light runs along the TM bar, both leaving and arriving
+   together; then the box's border lights up a little, brightest in the corner where the light stopped, and the bar shines, then
+   stays lit. Drawn by v1859LightsSync and v1859LightsPlay. Off (no v1859-lights class) or with Card effects off: none of this applies. */
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on{--v1859-lc:var(--v1859-pc);--v1859-hot:color-mix(in srgb, var(--v1859-lc) 50%, #fff);--v1859-hc:color-mix(in srgb, var(--v1859-lc) 35%, #fff);
+  --v1859-bc:var(--sky);--v1859-bhot:color-mix(in srgb, var(--v1859-bc) 50%, #fff);--v1859-bhc:color-mix(in srgb, var(--v1859-bc) 35%, #fff)}
+html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on{--v1859-lc:color-mix(in srgb, var(--v1859-pc) 78%, #000);--v1859-hot:var(--v1859-lc);--v1859-hc:var(--v1859-lc);
+  --v1859-bc:var(--blue);--v1859-bhot:var(--v1859-bc);--v1859-bhc:var(--v1859-bc)}
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on .v1859-m{position:relative}
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on .v1859-lx{position:absolute;pointer-events:none;overflow:visible}
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on svg.v1859-lbox{z-index:-1}
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on svg.v1859-lbar{z-index:1}
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on .v1859-lx path{fill:none;stroke-linejoin:round}
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on .v1859-lx .lb{fill:color-mix(in srgb, var(--v1859-lc) 4%, transparent);stroke:var(--v1859-lc);stroke-width:1.3}
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on .v1859-lx .lg{stroke:var(--v1859-lc);stroke-width:2.2}
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on .v1859-lx .lt{stroke-linecap:butt}
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on .v1859-lx .lc{fill:#fff;fill-opacity:.92}
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on .v1859-lx .bc{fill:#fff;fill-opacity:.92}
+html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on .v1859-lx .lc{fill:var(--v1859-lc)}
+html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on .v1859-lx .bc{fill:var(--v1859-bc)}
+html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on .v1859-lx .hg{opacity:.6}   /* on white the head's glow is softer, so it reads as light, not a smudge */
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on b.v1859-lx{display:block;left:0;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;opacity:0;font-style:normal}
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on b.v1859-lflash{background:linear-gradient(90deg, color-mix(in srgb, var(--v1859-bc) 50%, #fff), #fff);box-shadow:0 0 10px 2px color-mix(in srgb, var(--v1859-bc) 70%, #fff)}
+html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on b.v1859-llit{background:linear-gradient(90deg, color-mix(in srgb, var(--v1859-bc) 80%, transparent), var(--v1859-bc));box-shadow:0 0 7px 0 var(--v1859-bc), 0 0 15px 1px color-mix(in srgb, var(--v1859-bc) 45%, transparent)}
+html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on b.v1859-lflash{background:color-mix(in srgb, var(--v1859-bc) 40%, #fff);box-shadow:0 0 8px 1px color-mix(in srgb, var(--v1859-bc) 45%, transparent)}
+html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on b.v1859-llit{box-shadow:0 0 6px 0 color-mix(in srgb, var(--v1859-bc) 55%, transparent)}
+@media (forced-colors:active){html.v1859-lights #dashboardCard .v1859-lx{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  /* the TM bar's own entrance (it grew) gives way to the light that runs it; held unseen until the card comes into view */
+  html.v1859-lights:not(.v1859-plain) body:not(.performance-mode) #dashboardCard.v18-on.anim .v1859-m>i{animation:none}
+  html.v1859-lights:not(.v1859-plain) body:not(.performance-mode) #dashboardCard.v18-on.v1857-arm .v1859-lx{opacity:0 !important}
+}
 
 </style>
 </head>
@@ -5205,6 +5245,18 @@ html:not([data-theme="light"]):where(:not(.v1859-plain)) #dashboardCard.v18-on .
             </div>
             <div style="margin-top:8px">
               <label class="check">
+                <input id="uiWeightLights" type="checkbox">
+                <span style="font-size:13px">Weight lights (a box round today's weight in the phase's colour, with lights that run round it and along the TM bar). Off: the lift card as it was before them</span>
+              </label>
+            </div>
+            <div style="margin-top:8px">
+              <label class="check">
+                <input id="uiNumGlow" type="checkbox">
+                <span style="font-size:13px">Glow behind today's weight (the light behind the big weight on Home, while Card effects is on and Weight lights is off)</span>
+              </label>
+            </div>
+            <div style="margin-top:8px">
+              <label class="check">
                 <input id="uiWakeLock" type="checkbox">
                 <span style="font-size:13px">Keep screen awake during a workout</span>
               </label>
@@ -5491,6 +5543,8 @@ html:not([data-theme="light"]):where(:not(.v1859-plain)) #dashboardCard.v18-on .
       <li><strong>When it plays:</strong> like the cycle map, the first time you see it, and again after it has been out of view for 2.5 seconds (at most once in 6 seconds).</li>
       <li><strong>Prefer it still?</strong> Performance mode (Settings &rarr; UI &amp; Performance) and Reduce Motion keep the light and turn off all the motion.</li>
       <li><strong>Prefer the old look?</strong> Turn off <strong>Card effects</strong> in Settings &rarr; UI &amp; Performance. The lift card and the cycle map then look as they did before 18.5.7: no glow, no new graphics, no motion. It is a choice for this device and is not part of your backups.</li>
+      <li><strong>Too much light behind the weight?</strong> Turn off <strong>Glow behind today's weight</strong> in Settings &rarr; UI &amp; Performance. The glow and the flash behind the big weight go; the rest of the card stays as it is. Also a choice for this device only. (While Weight lights is on, the box takes the glow's place.)</li>
+      <li><strong>Weight lights.</strong> Today's weight sits in a thin box in the colour of the week's phase: blue for accumulation, amber for intensification, red for the test week, lavender for a deload. When the card comes into view, a light runs once round the box while a blue light runs along the TM bar; they leave together and arrive together. Then the box's border lights up a little, brightest in the corner where the light stopped, and the bar shines, then stays lit. Performance mode and Reduce Motion show it lit, without the running lights. Turn it off in Settings &rarr; UI &amp; Performance &rarr; <strong>Weight lights</strong> and the card is as it was before; this device only.</li>
     </ul>
   </div>
   </details>
@@ -8719,6 +8773,8 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
       const enabled = !!(state.settings && state.settings.ui && state.settings.ui.performanceMode);
       document.documentElement.classList.toggle('performance-mode', enabled);
       document.documentElement.classList.toggle('v1859-plain', v1859Plain());   // 18.5.9 r2: Card effects off
+      document.documentElement.classList.toggle('v1859-noglow', !v1859Glow());   // 18.5.9 r3: Glow behind today's weight off
+      document.documentElement.classList.toggle('v1859-lights', v1859LightsOn());   // 18.5.9 r4: Weight lights
       if (document.body) document.body.classList.toggle('performance-mode', enabled);
     }catch(_){}
   }
@@ -11567,6 +11623,8 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     if (el.aiModel) el.aiModel.value = state.settings.ai?.model || 'anthropic/claude-haiku-4.5';
     el.performanceMode.checked = state.settings.ui?.performanceMode === true;
     { const fx = document.getElementById('uiCardFx'); if (fx) fx.checked = !v1859Plain(); }   // 18.5.9 r2
+    { const g = document.getElementById('uiNumGlow'); if (g) g.checked = v1859Glow(); }   // 18.5.9 r3
+    { const wl = document.getElementById('uiWeightLights'); if (wl) wl.checked = v1859LightsOn(); }   // 18.5.9 r4
     if (el.uiWakeLock) el.uiWakeLock.checked = state.settings.ui?.wakeLock !== false;
     if (el.uiHaptics) el.uiHaptics.checked = state.settings.ui?.haptics !== false;
     if (el.uiSound) el.uiSound.checked = state.settings.ui?.sound === true;
@@ -16489,6 +16547,8 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     if (!state.settings.ui) state.settings.ui = {};
     state.settings.ui.performanceMode = !!el.performanceMode.checked;
     { const fx = document.getElementById('uiCardFx'); if (fx && fx.checked === v1859Plain()) v1859SetFx(fx.checked); }   // 18.5.9 r2: this device only, not in the saved state
+    { const g = document.getElementById('uiNumGlow'); if (g && g.checked !== v1859Glow()) v1859SetGlow(g.checked); }   // 18.5.9 r3: this device only, not in the saved state
+    { const wl = document.getElementById('uiWeightLights'); if (wl && wl.checked !== v1859LightsOn()) v1859SetLights(wl.checked); }   // 18.5.9 r4: this device only, not in the saved state
     state.settings.equipment = {
       barbell: !!el.equipBarbell.checked,
       dumbbell: !!el.equipDumbbell.checked,
@@ -19623,6 +19683,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     void st.el.getBoundingClientRect();   // so the entrance starts again from its first frame
     els.forEach(e => e.classList.add('anim'));
     if (uid === 'hmring') v1857Count(st.el);
+    if (uid === 'hmcard') v1859LightsPlay();   // 18.5.9 r4: the weight's lights run with the card's entrance
     clearTimeout(st.done); st.done = setTimeout(() => v1857Els(st).forEach(e => e.classList.remove('anim')), V1857_RUN);
   }
   function v1857Arm(uid){
@@ -21357,6 +21418,170 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     document.documentElement.classList.toggle('v1859-plain', !on);
     _v17Sig = {};
   }
+  function v1859Glow(){   // 18.5.9 r3: Glow behind today's weight (Settings > UI & Performance), on unless turned off on this device
+    return v17Ui().glow !== false;
+  }
+  function v1859SetGlow(on){   // 18.5.9 r3: a page class and CSS only, so nothing is drawn again
+    v17SetUi('glow', !!on);
+    document.documentElement.classList.toggle('v1859-noglow', !on);
+  }
+  /* 18.5.9 r4: Weight lights (Settings > UI & Performance; this device only, on unless turned off). Today's weight sits in a thin
+     box in the colour of the week's phase. When the card's entrance plays, a light runs once round the box and a blue light runs
+     along the TM bar: they leave together and arrive together, in step the whole way. Then the box's border lights up a little,
+     brightest in the corner where the light stopped, and the bar shines, then stays lit. Performance mode and Reduce Motion: drawn
+     lit and still. Off, or with Card effects off, nothing is drawn and the card is exactly as it was. While it is on, the glow
+     behind the weight gives way to the box. State lives on the function (no let/const at this level, so no order-of-load issue). */
+  function v1859L(){
+    return v1859L.s || (v1859L.s = { cur:null, at:0, raf:0, ro:null, seen:new WeakSet(), fonts:false,
+      t0:550, T:960, ra:.15, rb:.22, fade:[150, 450], shine:300, lit:520, flare:300, end:2450,
+      col:{ accumulation:'#48A8FF', intensification:'#FFB703', realization:'#FF4458', deload:'#B7A6FF' } });
+  }
+  function v1859LightsOn(){ if (v1859LightsOn.v === undefined) v1859LightsOn.v = v17Ui().lights !== false; return v1859LightsOn.v; }
+  function v1859SetLights(on){
+    v17SetUi('lights', !!on); v1859LightsOn.v = !!on;
+    document.documentElement.classList.toggle('v1859-lights', !!on);
+    v1859LightsSync();
+  }
+  function v1859LightsRemove(card){   // takes every trace of the lights off the card: the card is as it was
+    const S = v1859L();
+    if (S.cur && S.ro){ try{ S.ro.unobserve(S.cur.n); }catch(_){} S.seen.delete(S.cur.n); }
+    S.cur = null;
+    card.querySelectorAll('.v1859-lx').forEach(e => e.remove());
+    const f = card.querySelector('.v1859-m > i'); if (f){ f.style.removeProperty('transform'); f.style.removeProperty('opacity'); }
+    card.style.removeProperty('--v1859-pc');
+  }
+  function v1859LightsSync(card){   // after each drawing of the card, and when its size changes: the box fitted to the weight shown now
+    const S = v1859L(); card = card || document.getElementById('dashboardCard'); if (!card) return;
+    const n = card.querySelector('.v18-load-n'), span = n && n.querySelector(':scope > span'), lb = n && n.querySelector(':scope > small');
+    const ok = v1859LightsOn() && !v1859Plain() && card.classList.contains('v18-on') && span && lb && span.querySelector('.v1859-d');
+    if (!ok){ if (S.raf) cancelAnimationFrame(S.raf); S.raf = 0; S.at = 0; v1859LightsRemove(card); return; }
+    if (!n.offsetWidth) return;   // not on screen (another tab): drawn when it shows
+    if (!S.ro && typeof ResizeObserver === 'function') S.ro = new ResizeObserver(() => v1859LightsSync());
+    [card, n].forEach(e => { if (S.ro && !S.seen.has(e)){ S.seen.add(e); S.ro.observe(e); } });   // once each: observing again would report again
+    if (!S.fonts && document.fonts && document.fonts.ready){ S.fonts = true; document.fonts.ready.then(() => v1859LightsSync()); }
+    const m = card.querySelector('.v1859-m');
+    const key = [span.textContent, n.offsetWidth, n.offsetHeight, card.offsetWidth, card.dataset.phase, m ? m.style.getPropertyValue('--p') : '', !!card.querySelector('.v18-about'), document.documentElement.getAttribute('data-theme') || ''].join('|');
+    if (!(S.cur && S.cur.n === n && S.cur.key === key && n.querySelector('svg.v1859-lbox'))){ v1859LightsRemove(card); S.cur = v1859LightsBuild(card, n, span, lb, m, key); }
+    if (S.cur) S.cur.draw(S.at ? performance.now() - S.at : Infinity);
+  }
+  function v1859LightsPlay(){   // with the card's entrance (v1857Play)
+    const S = v1859L();
+    if (!v1859LightsOn() || v1859Plain() || v1857Calm() || typeof requestAnimationFrame !== 'function') return;
+    v1859LightsSync(); if (!S.cur) return;
+    S.at = performance.now(); S.cur.draw(0);   // now, so no frame shows the lit state between the entrance starting and the first step
+    if (S.raf) cancelAnimationFrame(S.raf);
+    const step = () => {
+      const t = performance.now() - S.at;
+      if (S.cur) S.cur.draw(t);
+      if (t < S.end) S.raf = requestAnimationFrame(step); else { S.raf = 0; S.at = 0; if (S.cur) S.cur.draw(Infinity); }
+    };
+    S.raf = requestAnimationFrame(step);
+  }
+  function v1859LightsBuild(card, n, span, lb, m, key){
+    const S = v1859L(), NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; };
+    const cl = x => Math.min(Math.max(x, 0), 1), sm = x => { x = cl(x); return x * x * (3 - 2 * x); }, f2 = v => +v.toFixed(2);
+    const off = e => {   // an element's box in the card's coordinates, from offsets: the entrance's own movement does not shift it
+      let x = 0, y = 0, c = e;
+      while (c && c !== card){ x += c.offsetLeft; y += c.offsetTop; c = c.offsetParent; }
+      if (c !== card){ let k = card; while (k){ x -= k.offsetLeft; y -= k.offsetTop; k = k.offsetParent; } }
+      return { l:x, t:y, r:x + e.offsetWidth, b:y + e.offsetHeight, w:e.offsetWidth, h:e.offsetHeight };
+    };
+    card.style.setProperty('--v1859-pc', S.col[card.dataset.phase] || S.col.intensification);
+    // where the box goes: round the digits' ink and "lb", clear of everything near it
+    const N0 = off(n), probe = document.createElement('i');
+    probe.style.cssText = 'display:inline-block;width:0;height:0;padding:0;margin:0;vertical-align:baseline';
+    span.appendChild(probe); const base = off(probe).t - N0.t; probe.remove();
+    const F = parseFloat(getComputedStyle(span).fontSize) || 56, D0 = off(span.querySelector('.v1859-d')), LB = off(lb);
+    let x0 = D0.l - N0.l - Math.max(4, Math.min(8, D0.l - 8)), x1 = LB.r - N0.l + 6, y0 = base - .716 * F - 5, y1 = base + .016 * F + 6;
+    [card.querySelector('.v18-top h2'), card.querySelector('.v18-wave > span'), card.querySelector('.v18-about')].forEach(e => {
+      if (!e || !e.offsetHeight) return; const r = off(e);
+      if (r.b <= N0.t + 12 && r.r > N0.l + x0 && r.l < N0.l + x1) y0 = Math.max(y0, r.b - N0.t + 4);
+    });
+    const tx = card.querySelector('.v18-load-s > div');
+    if (tx && tx.offsetHeight){
+      const r = off(tx);
+      if (r.t < N0.t + base && r.l >= LB.r - 1) x1 = Math.min(x1, r.l - N0.l - 8);   // the TM numbers beside the weight
+      else if (r.t >= N0.t + base) y1 = Math.min(y1, r.t - N0.t - 4);                  // under it (narrow screens)
+    }
+    const ru = card.querySelector('.v18-rule.full'); if (ru && ru.offsetHeight){ const r = off(ru); if (r.t > N0.t) y1 = Math.min(y1, r.t - N0.t - 5); }
+    const w = x1 - x0, h = y1 - y0, r = Math.min(10, h / 2 - 1); if (w < 20 || h < 20) return null;
+    const stack = (N, peak, fall) => { const C = []; for (let i = 0; i <= N; i++) C.push(i < N ? peak * Math.pow(1 - i / N, fall) : 0); return [...Array(N)].map((_, i) => 1 - (1 - C[i]) / (1 - C[i + 1])); };
+    const defs = (svg, id, col, hcol) => {
+      const df = mk('defs', {}), fl = mk('filter', { id:id + 'g', x:'-50%', y:'-50%', width:'200%', height:'200%' }), mg = mk('feMerge', {});
+      fl.appendChild(mk('feGaussianBlur', { stdDeviation:3, result:'b' })); ['b', 'b', 'SourceGraphic'].forEach(i => mg.appendChild(mk('feMergeNode', { in:i }))); fl.appendChild(mg);
+      const rg = mk('radialGradient', { id:id + 'h' });
+      [[0, hcol, 1], [.25, col, .9], [.6, col, .35], [1, col, 0]].forEach(([o, c, a]) => { const s = mk('stop', { offset:o }); s.style.stopColor = c; s.style.stopOpacity = a; rg.appendChild(s); });
+      df.append(fl, rg); svg.appendChild(df);
+    };
+    // a light that runs along a path: N strokes all starting at the head, each a little longer and fainter, fade evenly; a soft glow and a hot core sit on the head
+    const runner = (svg, d, len, closed, col, hot, id, N, core) => {
+      const g = mk('g', { filter:'url(#' + id + 'g)' }), ls = [], al = stack(N, .96, 1.15);
+      for (let i = 0; i < N; i++){ const p = mk('path', { d, class:'lt', 'stroke-width':(1.6 + 2.6 * (1 - i / (N - 1))).toFixed(2) }); p.style.stroke = i < 4 ? hot : col; g.appendChild(p); ls.push(p); }
+      const hd = mk('g', {}); hd.append(mk('circle', { r:12, class:'hg', fill:'url(#' + id + 'h)' }), mk('circle', { r:2, class:core }));
+      svg.append(g, hd);
+      return (pos, tail, op, sc) => {
+        ls.forEach((p, i) => { const l = Math.max(.01, (i + 1) / N * tail); p.setAttribute('stroke-dasharray', l.toFixed(2) + ' ' + (closed ? (len - l).toFixed(2) : 1e5)); p.setAttribute('stroke-dashoffset', (l - pos).toFixed(2)); p.setAttribute('stroke-opacity', (al[i] * op).toFixed(3)); });
+        const pt = ls[0].getPointAtLength(closed ? ((pos % len) + len) % len : Math.min(Math.max(pos, 0), len));
+        hd.setAttribute('transform', 'translate(' + pt.x.toFixed(2) + ' ' + pt.y.toFixed(2) + ') scale(' + sc.toFixed(3) + ')'); hd.style.opacity = op.toFixed(3);
+      };
+    };
+    // the box, one lap clockwise from the middle of its top-left corner back to it
+    const pad = 30, svg = mk('svg', { class:'v1859-lx v1859-lbox', width:f2(w + pad * 2), height:f2(h + pad * 2), 'aria-hidden':'true', focusable:'false' });
+    svg.style.left = f2(x0 - pad) + 'px'; svg.style.top = f2(y0 - pad) + 'px';
+    const X = pad, Y = pad, k = r * (1 - Math.SQRT1_2), P0 = f2(X + k) + ' ' + f2(Y + k), A = 'A' + f2(r) + ' ' + f2(r) + ' 0 0 1 ';
+    const d = 'M' + P0 + ' ' + A + f2(X + r) + ' ' + Y + ' H' + f2(X + w - r) + ' ' + A + f2(X + w) + ' ' + f2(Y + r) + ' V' + f2(Y + h - r) + ' ' + A + f2(X + w - r) + ' ' + f2(Y + h)
+      + ' H' + f2(X + r) + ' ' + A + X + ' ' + f2(Y + h - r) + ' V' + f2(Y + r) + ' ' + A + P0;
+    defs(svg, 'v1859l', 'var(--v1859-lc)', 'var(--v1859-hc)');
+    const bx = mk('path', { d, class:'lb' }), bg = mk('path', { d, class:'lg', filter:'url(#v1859lg)' });
+    svg.append(bx, bg); n.appendChild(svg);
+    const P = bx.getTotalLength();
+    const cg = mk('g', { filter:'url(#v1859lg)' }), ca = stack(28, .97, 1.7), Lc = .26 * P;   // the lit corner: brightest where the light stops, fading both ways
+    for (let i = 0; i < 28; i++){
+      const l = (i + 1) / 28 * Lc, p = mk('path', { d, class:'lt', 'stroke-width':(1.6 + 1.6 * (1 - i / 27)).toFixed(2), 'stroke-dasharray':l.toFixed(2) + ' ' + (P - l).toFixed(2), 'stroke-dashoffset':(l / 2).toFixed(2), 'stroke-opacity':ca[i].toFixed(3) });
+      p.style.stroke = i < 3 ? 'var(--v1859-hot)' : 'var(--v1859-lc)'; cg.appendChild(p);
+    }
+    svg.appendChild(cg);
+    const boxRun = runner(svg, d, P, true, 'var(--v1859-lc)', 'var(--v1859-hot)', 'v1859l', 32, 'lc');
+    // the TM bar (none on a deload)
+    let bar = null;
+    if (m){
+      const fill = m.querySelector(':scope > i'), fw = fill ? (fill.offsetWidth || 0) : 0;
+      if (fill && fw > 2){
+        const mkb = c => { const e = document.createElement('b'); e.className = 'v1859-lx ' + c; e.setAttribute('aria-hidden', 'true'); e.style.width = fw + 'px'; m.appendChild(e); return e; };
+        const lit = mkb('v1859-llit'), flash = mkb('v1859-lflash');
+        const bs = mk('svg', { class:'v1859-lx v1859-lbar', width:fw + 40, height:44, 'aria-hidden':'true', focusable:'false' });
+        bs.style.left = '-20px'; bs.style.top = f2(m.offsetHeight / 2 - 22) + 'px';
+        defs(bs, 'v1859b', 'var(--v1859-bc)', 'var(--v1859-bhc)'); m.appendChild(bs);
+        bar = { fill, fw, lit, flash, run:runner(bs, 'M20 22 H' + (20 + fw), fw, false, 'var(--v1859-bc)', 'var(--v1859-bhot)', 'v1859b', 20, 'bc') };
+      }
+    }
+    // the motion: the same shape for both, so they stay in step (speed up, cruise, ease to a stop)
+    const vn = 1 / (1 - (S.ra + S.rb) / 2);
+    const shape = x => x <= 0 ? 0 : x < S.ra ? .5 * vn * x * x / S.ra : x < 1 - S.rb ? vn * (S.ra / 2 + (x - S.ra)) : x < 1 ? 1 - .5 * vn * (1 - x) * (1 - x) / S.rb : 1;
+    const speed = x => x <= 0 ? 0 : x < S.ra ? vn * x / S.ra : x < 1 - S.rb ? vn : x < 1 ? vn * (1 - x) / S.rb : 0;
+    const draw = t => {   // t: ms since the entrance started; Infinity: at rest (lit)
+      const rest = !(t < S.end), run = t - S.t0, u = cl(run / S.T), moving = !rest && run > 0 && run < S.T, since = t - S.t0 - S.T, done = rest || run >= S.T;
+      const level = rest ? 1 : since <= 0 ? 0 : sm(since / S.lit), lineIn = rest ? 1 : sm((t - S.fade[0]) / (S.fade[1] - S.fade[0]));
+      bx.style.strokeOpacity = (lineIn * (.3 + .16 * level)).toFixed(3); bx.style.fillOpacity = lineIn.toFixed(3);
+      bg.style.strokeOpacity = (.16 * level).toFixed(3); cg.style.opacity = level.toFixed(3);
+      const fl = !rest && since >= 0 ? Math.exp(-since / S.flare) : 0;
+      const sc = moving ? 1 + .45 * sm((u - .85) / .15) : rest ? 1.28 : run <= 0 ? 1 : 1 + .28 * sm(since / 250) + .45 * fl;
+      const v = moving ? P / (S.T / 1000) * speed(u) : 0;
+      boxRun(done ? P : P * shape(u), 6 + Math.min(v * .34, .26 * P), done ? 1 : sm(run / 80), sc);
+      if (bar){
+        const hr = done ? bar.fw : bar.fw * shape(u), vr = moving ? bar.fw / (S.T / 1000) * speed(u) : 0;
+        bar.run(hr, 6 + Math.min(vr * .34, .35 * bar.fw), moving ? sm(run / 80) : (!rest && since >= 0 ? 1 - sm(since / 220) : 0), 1);
+        if (rest){ bar.fill.style.removeProperty('transform'); bar.fill.style.removeProperty('opacity'); }
+        else if (run < S.T){ bar.fill.style.transform = 'scaleX(' + Math.max(hr / bar.fw, .0001).toFixed(4) + ')'; bar.fill.style.opacity = '.45'; }
+        else { bar.fill.style.removeProperty('transform'); bar.fill.style.opacity = (.45 + .55 * level).toFixed(3); }
+        bar.lit.style.opacity = (.85 * level).toFixed(3);
+        const s2 = cl(since / S.shine), sh = rest || since <= 0 ? 0 : s2 < .3 ? s2 / .3 : 1 - sm((s2 - .3) / .7);
+        bar.flash.style.opacity = (.9 * sh).toFixed(3);
+      }
+    };
+    return { n, key, draw, box:{ x0:f2(x0), y0:f2(y0), w:f2(w), h:f2(h) } };
+  }
   function v1859Digits(txt){   // 18.5.9: each digit of the weight in its own box, so the digits can land one after another. The text is unchanged.
     if (v1859Plain()) return txt;   // r2: Card effects off, the weight as before
     return /^[0-9.,]+$/.test(txt) ? Array.from(txt).map((c, i) => '<i class="v1859-d" style="--i:' + i + '">' + c + '</i>').join('') : txt;
@@ -21620,6 +21845,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
       card.dataset.phase = (P.wk && P.wk.phase) ? P.wk.phase : '';
       if (P.wk) card.style.setProperty('--v1859-wc', v17Col(P.wk));   // 18.5.9: the week's wave colour, for the card's light
       v1857Mount('hmcard', card);   // 18.5.9: the card plays its entrance when it comes into view, by the cycle map's rules
+      v1859LightsSync(card);   // 18.5.9 r4: the weight's box and lights, fitted to this drawing
       v183SyncDock();
       const b = el.btnStartResume, label = 'Start ' + P.short.toLowerCase();
       if (b && !b.disabled && b.textContent.trim() !== label) b.innerHTML = v18Ic('play', 16) + '<span>' + escapeHtml(label) + '</span>';
