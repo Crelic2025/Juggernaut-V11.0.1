@@ -4576,13 +4576,6 @@ html:not([data-theme="light"]):where(:not(.v1859-plain)) #dashboardCard.v18-on .
 html:is(.v1859-noglow, .v1859-lights):not(.v1859-plain) #dashboardCard.v18-on{--v1859-gc:transparent}   /* r4: also while Weight lights is on (the box takes its place) */
 html:is(.v1859-noglow, .v1859-lights):not(.v1859-plain) #dashboardCard.v18-on .v18-load-n::before,
 html:is(.v1859-noglow, .v1859-lights):not(.v1859-plain) #dashboardCard.v18-on .v18-load-n::after{content:none}
-/* 18.5.9 r5: the week pill (top right of the lift card) in the phase's colour, the same four as the weight's box: blue
-   accumulation, yellow intensification, red realization, purple deload. The wave's colour is set on the pill itself
-   (style="--c:…"), so these override it with !important. Switch off, or Card effects off: the wave's colour, as before */
-html.v1859-pill:not(.v1859-plain) #dashboardCard.v18-on[data-phase="accumulation"] .v18-wave>span{--c:#48A8FF !important}
-html.v1859-pill:not(.v1859-plain) #dashboardCard.v18-on[data-phase="intensification"] .v18-wave>span{--c:#FFB703 !important}
-html.v1859-pill:not(.v1859-plain) #dashboardCard.v18-on[data-phase="realization"] .v18-wave>span{--c:#FF4458 !important}
-html.v1859-pill:not(.v1859-plain) #dashboardCard.v18-on[data-phase="deload"] .v18-wave>span{--c:#B7A6FF !important}
 
 /* 18.5.9 r4: Weight lights (Settings > UI & Performance; this device only). A box round today's weight in the colour of the week's
    phase; with the card's entrance a light runs once round it, and a blue light runs along the TM bar, both leaving and arriving
@@ -5253,19 +5246,13 @@ html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on b.
             <div style="margin-top:8px">
               <label class="check">
                 <input id="uiWeightLights" type="checkbox">
-                <span style="font-size:13px">Weight lights (a box round today's weight in the phase's colour, with lights that run round it and along the TM bar). Off: the lift card as it was before them</span>
+                <span style="font-size:13px">Weight lights (a box round today's weight in the week's colour on the cycle map, with lights that run round it and along the TM bar). Off: the lift card as it was before them</span>
               </label>
             </div>
             <div style="margin-top:8px">
               <label class="check">
                 <input id="uiNumGlow" type="checkbox">
                 <span style="font-size:13px">Glow behind today's weight (the light behind the big weight on Home, while Card effects is on and Weight lights is off)</span>
-              </label>
-            </div>
-            <div style="margin-top:8px">
-              <label class="check">
-                <input id="uiPhasePill" type="checkbox">
-                <span style="font-size:13px">Phase colour on the week pill (top right of the lift card: blue accumulation, yellow intensification, red realization, purple deload, while Card effects is on). Off: the wave's colour, as before</span>
               </label>
             </div>
             <div style="margin-top:8px">
@@ -5557,8 +5544,7 @@ html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on b.
       <li><strong>Prefer it still?</strong> Performance mode (Settings &rarr; UI &amp; Performance) and Reduce Motion keep the light and turn off all the motion.</li>
       <li><strong>Prefer the old look?</strong> Turn off <strong>Card effects</strong> in Settings &rarr; UI &amp; Performance. The lift card and the cycle map then look as they did before 18.5.7: no glow, no new graphics, no motion. It is a choice for this device and is not part of your backups.</li>
       <li><strong>Too much light behind the weight?</strong> Turn off <strong>Glow behind today's weight</strong> in Settings &rarr; UI &amp; Performance. The glow and the flash behind the big weight go; the rest of the card stays as it is. Also a choice for this device only. (While Weight lights is on, the box takes the glow's place.)</li>
-      <li><strong>Weight lights.</strong> Today's weight sits in a thin box in the colour of the week's phase: blue for accumulation, yellow for intensification, red for the test week, purple for a deload. When the card comes into view, a light runs once round the box while a blue light runs along the TM bar; they leave together and arrive together. Then the box's border lights up a little, brightest in the corner where the light stopped, and the bar shines, then stays lit. Performance mode and Reduce Motion show it lit, without the running lights. Turn it off in Settings &rarr; UI &amp; Performance &rarr; <strong>Weight lights</strong> and the card is as it was before; this device only.</li>
-      <li><strong>The week pill matches the phase.</strong> The pill at the top right of the lift card (say, <em>5s intensification</em>) now takes the colour of the week's phase, the same as the box round the weight: blue for accumulation, yellow for intensification, red for realization, purple for a deload. Before, it took the wave's colour, so it didn't match the box. Turn it off in Settings &rarr; UI &amp; Performance &rarr; <strong>Phase colour on the week pill</strong> and it's as it was; this device only.</li>
+      <li><strong>Weight lights.</strong> Today's weight sits in a thin box in the week's colour on the cycle map, the same as the pill above it: yellow in the 10s wave, gold in the 8s, orange in the 5s, red in the 3s, purple for a deload. When the card comes into view, a light runs once round the box while a blue light runs along the TM bar; they leave together and arrive together. Then the box's border lights up a little, brightest in the corner where the light stopped, and the bar shines, then stays lit. Performance mode and Reduce Motion show it lit, without the running lights. Turn it off in Settings &rarr; UI &amp; Performance &rarr; <strong>Weight lights</strong> and the card is as it was before; this device only.</li>
     </ul>
   </div>
   </details>
@@ -8789,7 +8775,6 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
       document.documentElement.classList.toggle('v1859-plain', v1859Plain());   // 18.5.9 r2: Card effects off
       document.documentElement.classList.toggle('v1859-noglow', !v1859Glow());   // 18.5.9 r3: Glow behind today's weight off
       document.documentElement.classList.toggle('v1859-lights', v1859LightsOn());   // 18.5.9 r4: Weight lights
-      document.documentElement.classList.toggle('v1859-pill', v1859Pill());   // 18.5.9 r5: Phase colour on the week pill
       if (document.body) document.body.classList.toggle('performance-mode', enabled);
     }catch(_){}
   }
@@ -11640,7 +11625,6 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     { const fx = document.getElementById('uiCardFx'); if (fx) fx.checked = !v1859Plain(); }   // 18.5.9 r2
     { const g = document.getElementById('uiNumGlow'); if (g) g.checked = v1859Glow(); }   // 18.5.9 r3
     { const wl = document.getElementById('uiWeightLights'); if (wl) wl.checked = v1859LightsOn(); }   // 18.5.9 r4
-    { const pp = document.getElementById('uiPhasePill'); if (pp) pp.checked = v1859Pill(); }   // 18.5.9 r5
     if (el.uiWakeLock) el.uiWakeLock.checked = state.settings.ui?.wakeLock !== false;
     if (el.uiHaptics) el.uiHaptics.checked = state.settings.ui?.haptics !== false;
     if (el.uiSound) el.uiSound.checked = state.settings.ui?.sound === true;
@@ -16565,7 +16549,6 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     { const fx = document.getElementById('uiCardFx'); if (fx && fx.checked === v1859Plain()) v1859SetFx(fx.checked); }   // 18.5.9 r2: this device only, not in the saved state
     { const g = document.getElementById('uiNumGlow'); if (g && g.checked !== v1859Glow()) v1859SetGlow(g.checked); }   // 18.5.9 r3: this device only, not in the saved state
     { const wl = document.getElementById('uiWeightLights'); if (wl && wl.checked !== v1859LightsOn()) v1859SetLights(wl.checked); }   // 18.5.9 r4: this device only, not in the saved state
-    { const pp = document.getElementById('uiPhasePill'); if (pp && pp.checked !== v1859Pill()) v1859SetPill(pp.checked); }   // 18.5.9 r5: this device only, not in the saved state
     state.settings.equipment = {
       barbell: !!el.equipBarbell.checked,
       dumbbell: !!el.equipDumbbell.checked,
@@ -21442,23 +21425,15 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     v17SetUi('glow', !!on);
     document.documentElement.classList.toggle('v1859-noglow', !on);
   }
-  function v1859Pill(){   // 18.5.9 r5: Phase colour on the week pill (Settings > UI & Performance), on unless turned off on this device
-    return v17Ui().pill !== false;
-  }
-  function v1859SetPill(on){   // 18.5.9 r5: a page class and CSS only, so nothing is drawn again
-    v17SetUi('pill', !!on);
-    document.documentElement.classList.toggle('v1859-pill', !!on);
-  }
   /* 18.5.9 r4: Weight lights (Settings > UI & Performance; this device only, on unless turned off). Today's weight sits in a thin
-     box in the colour of the week's phase. When the card's entrance plays, a light runs once round the box and a blue light runs
+     box in the week's colour on the cycle map (r6; r4 used the phase's). When the card's entrance plays, a light runs once round the box and a blue light runs
      along the TM bar: they leave together and arrive together, in step the whole way. Then the box's border lights up a little,
      brightest in the corner where the light stopped, and the bar shines, then stays lit. Performance mode and Reduce Motion: drawn
      lit and still. Off, or with Card effects off, nothing is drawn and the card is exactly as it was. While it is on, the glow
      behind the weight gives way to the box. State lives on the function (no let/const at this level, so no order-of-load issue). */
   function v1859L(){
     return v1859L.s || (v1859L.s = { cur:null, at:0, raf:0, ro:null, seen:new WeakSet(), fonts:false,
-      t0:550, T:960, ra:.15, rb:.22, fade:[150, 450], shine:300, lit:520, flare:300, end:2450,
-      col:{ accumulation:'#48A8FF', intensification:'#FFB703', realization:'#FF4458', deload:'#B7A6FF' } });
+      t0:550, T:960, ra:.15, rb:.22, fade:[150, 450], shine:300, lit:520, flare:300, end:2450 });
   }
   function v1859LightsOn(){ if (v1859LightsOn.v === undefined) v1859LightsOn.v = v17Ui().lights !== false; return v1859LightsOn.v; }
   function v1859SetLights(on){
@@ -21484,7 +21459,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     [card, n].forEach(e => { if (S.ro && !S.seen.has(e)){ S.seen.add(e); S.ro.observe(e); } });   // once each: observing again would report again
     if (!S.fonts && document.fonts && document.fonts.ready){ S.fonts = true; document.fonts.ready.then(() => v1859LightsSync()); }
     const m = card.querySelector('.v1859-m');
-    const key = [span.textContent, n.offsetWidth, n.offsetHeight, card.offsetWidth, card.dataset.phase, m ? m.style.getPropertyValue('--p') : '', !!card.querySelector('.v18-about'), document.documentElement.getAttribute('data-theme') || ''].join('|');
+    const key = [span.textContent, n.offsetWidth, n.offsetHeight, card.offsetWidth, card.dataset.phase, card.style.getPropertyValue('--v1859-wc'), m ? m.style.getPropertyValue('--p') : '', !!card.querySelector('.v18-about'), document.documentElement.getAttribute('data-theme') || ''].join('|');
     if (!(S.cur && S.cur.n === n && S.cur.key === key && n.querySelector('svg.v1859-lbox'))){ v1859LightsRemove(card); S.cur = v1859LightsBuild(card, n, span, lb, m, key); }
     if (S.cur) S.cur.draw(S.at ? performance.now() - S.at : Infinity);
   }
@@ -21511,7 +21486,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
       if (c !== card){ let k = card; while (k){ x -= k.offsetLeft; y -= k.offsetTop; k = k.offsetParent; } }
       return { l:x, t:y, r:x + e.offsetWidth, b:y + e.offsetHeight, w:e.offsetWidth, h:e.offsetHeight };
     };
-    card.style.setProperty('--v1859-pc', S.col[card.dataset.phase] || S.col.intensification);
+    card.style.setProperty('--v1859-pc', card.style.getPropertyValue('--v1859-wc').trim() || '#FF7A1A');   // r6: the week's colour on the cycle map (v17Col; v18Card puts it on the card): 10s yellow, 8s gold, 5s orange, 3s red, a deload purple
     // where the box goes: round the digits' ink and "lb", clear of everything near it
     const N0 = off(n), probe = document.createElement('i');
     probe.style.cssText = 'display:inline-block;width:0;height:0;padding:0;margin:0;vertical-align:baseline';
