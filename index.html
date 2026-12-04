@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Juggernaut">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Juggernaut v18 — 18.5.9</title>
+<title>Juggernaut v18 — 18.5.10</title>
 <style>
 /* Juggernaut v15.0.0 visual system. See DESIGN.md. Manual Hallmark adaptation (app screens, bounded redesign); sloplint not run. */
 /* v17.1 (H3): Montserrat (latin, variable weight; SIL Open Font License) embedded, so start-up asks no other host for anything. */
@@ -4577,8 +4577,8 @@ html:is(.v1859-noglow, .v1859-lights):not(.v1859-plain) #dashboardCard.v18-on{--
 html:is(.v1859-noglow, .v1859-lights):not(.v1859-plain) #dashboardCard.v18-on .v18-load-n::before,
 html:is(.v1859-noglow, .v1859-lights):not(.v1859-plain) #dashboardCard.v18-on .v18-load-n::after{content:none}
 
-/* 18.5.9 r4: Weight lights (Settings > UI & Performance; this device only). A box round today's weight in the colour of the week's
-   phase; with the card's entrance a light runs once round it, and a blue light runs along the TM bar, both leaving and arriving
+/* 18.5.9 r4: Weight lights (Settings > UI & Performance; this device only). A box round today's weight in the week's colour on the
+   cycle map (r6); with the card's entrance a light runs once round it, and a blue light runs along the TM bar, both leaving and arriving
    together; then the box's border lights up a little, brightest in the corner where the light stopped, and the bar shines, then
    stays lit. Drawn by v1859LightsSync and v1859LightsPlay. Off (no v1859-lights class) or with Card effects off: none of this applies. */
 html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on{--v1859-lc:var(--v1859-pc);--v1859-hot:color-mix(in srgb, var(--v1859-lc) 50%, #fff);--v1859-hc:color-mix(in srgb, var(--v1859-lc) 35%, #fff);
@@ -4604,6 +4604,16 @@ html.v1859-lights:not(.v1859-plain) #dashboardCard.v18-on b.v1859-llit{backgroun
 html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on b.v1859-lflash{background:color-mix(in srgb, var(--v1859-bc) 40%, #fff);box-shadow:0 0 8px 1px color-mix(in srgb, var(--v1859-bc) 45%, transparent)}
 html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on b.v1859-llit{box-shadow:0 0 6px 0 color-mix(in srgb, var(--v1859-bc) 55%, transparent)}
 @media (forced-colors:active){html.v1859-lights #dashboardCard .v1859-lx{display:none}}
+/* 18.5.9 r7: Corner shine and High brightness, both for Weight lights (Settings > UI & Performance; this device only). Corner
+   shine: when the light arrives the border flashes, and a soft bloom and a four-point glint stay in the top-left corner. High
+   brightness: a brighter line, a wider glow, a halo round the box, a brighter TM bar. Neither class, or Card effects off: r6. */
+html.v1859-lights.v1859-shine:not(.v1859-plain) #dashboardCard.v18-on{--v1859-sw:#fff}
+html.v1859-lights.v1859-shine[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on{--v1859-sw:var(--v1859-lc)}
+html.v1859-lights.v1859-bright:not(.v1859-plain) #dashboardCard.v18-on svg.v1859-lbox{filter:drop-shadow(0 0 5px color-mix(in srgb, var(--v1859-lc) 55%, transparent))}
+html.v1859-lights.v1859-bright:not(.v1859-plain) #dashboardCard.v18-on .v1859-lx .lb{fill:color-mix(in srgb, var(--v1859-lc) 8%, transparent);stroke-width:1.6}
+html.v1859-lights.v1859-bright:not(.v1859-plain) #dashboardCard.v18-on .v1859-lx .lg{stroke-width:3.4}
+html.v1859-lights.v1859-bright:not(.v1859-plain) #dashboardCard.v18-on b.v1859-llit{box-shadow:0 0 9px 1px var(--v1859-bc), 0 0 20px 3px color-mix(in srgb, var(--v1859-bc) 60%, transparent)}
+html.v1859-lights.v1859-bright[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on b.v1859-llit{box-shadow:0 0 8px 1px color-mix(in srgb, var(--v1859-bc) 75%, transparent)}
 @media (prefers-reduced-motion:no-preference){
   /* the TM bar's own entrance (it grew) gives way to the light that runs it; held unseen until the card comes into view */
   html.v1859-lights:not(.v1859-plain) body:not(.performance-mode) #dashboardCard.v18-on.anim .v1859-m>i{animation:none}
@@ -5251,6 +5261,18 @@ html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on b.
             </div>
             <div style="margin-top:8px">
               <label class="check">
+                <input id="uiLightShine" type="checkbox">
+                <span style="font-size:13px">Corner shine (when the light finishes its lap the box's border flashes, and a shine stays in its top-left corner, while Weight lights is on). Off: Weight lights as they were before it</span>
+              </label>
+            </div>
+            <div style="margin-top:8px">
+              <label class="check">
+                <input id="uiLightBright" type="checkbox">
+                <span style="font-size:13px">High brightness (a brighter box, shine and TM bar light, while Weight lights is on)</span>
+              </label>
+            </div>
+            <div style="margin-top:8px">
+              <label class="check">
                 <input id="uiNumGlow" type="checkbox">
                 <span style="font-size:13px">Glow behind today's weight (the light behind the big weight on Home, while Card effects is on and Weight lights is off)</span>
               </label>
@@ -5528,7 +5550,19 @@ html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on b.
 
   <!-- WHAT CHANGED: one closed row (18.1). The note for each version is unchanged inside it. -->
   <details id="guide-changes" class="g181-changes">
-  <summary><span class="g181-sum-t">What changed</span><span class="g181-sum-s">v18.5.9 back to 2.0</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+  <summary><span class="g181-sum-t">What changed</span><span class="g181-sum-s">v18.5.10 back to 2.0</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+
+  <details class="g181-ch">
+  <summary><h2 id="guide-v18510">v18.5.10</h2><span class="g181-gist">Lights round today&rsquo;s weight</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+  <div class="section">
+    <p>Today&rsquo;s weight on the Home lift card gets lights of its own. Every word, number and button on the card stays where it was, and each new light has a switch in Settings &rarr; UI &amp; Performance that puts the card back as it was. The weights, the program, what is saved and what goes to Hermes are unchanged.</p>
+    <ul style="margin-left:18px;line-height:1.6">
+      <li><strong>Weight lights.</strong> Today's weight sits in a thin box in the week's colour on the cycle map, the same as the pill above it: yellow in the 10s wave, gold in the 8s, orange in the 5s, red in the 3s, purple for a deload. When the card comes into view, a light runs once round the box while a blue light runs along the TM bar; they leave together and arrive together. Then the box's border lights up a little, brightest in the corner where the light stopped, and the bar shines, then stays lit. Performance mode and Reduce Motion show it lit, without the running lights. Turn it off in Settings &rarr; UI &amp; Performance &rarr; <strong>Weight lights</strong> and the card is as it was before; this device only.</li>
+      <li><strong>Corner shine and High brightness.</strong> When the light finishes its lap, the whole border of the box flashes bright, then settles to a slight, even glow in the week's colour, and a shine stays in the top-left corner where the light stopped. Turn <strong>Corner shine</strong> off in Settings &rarr; UI &amp; Performance and the lights are as they were before it. <strong>High brightness</strong>, in the same place, makes the box, the shine and the TM bar's light brighter; it is off until you turn it on. Both are for this device only.</li>
+      <li><strong>Too much light behind the weight?</strong> Turn off <strong>Glow behind today's weight</strong> in Settings &rarr; UI &amp; Performance. The glow and the flash behind the big weight go; the rest of the card stays as it is. A choice for this device only. (While Weight lights is on, the box takes the glow's place.)</li>
+    </ul>
+  </div>
+  </details>
 
   <details class="g181-ch">
   <summary><h2 id="guide-v1859">v18.5.9</h2><span class="g181-gist">The lift card, lit</span><svg class="g181-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -5543,8 +5577,6 @@ html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on b.
       <li><strong>When it plays:</strong> like the cycle map, the first time you see it, and again after it has been out of view for 2.5 seconds (at most once in 6 seconds).</li>
       <li><strong>Prefer it still?</strong> Performance mode (Settings &rarr; UI &amp; Performance) and Reduce Motion keep the light and turn off all the motion.</li>
       <li><strong>Prefer the old look?</strong> Turn off <strong>Card effects</strong> in Settings &rarr; UI &amp; Performance. The lift card and the cycle map then look as they did before 18.5.7: no glow, no new graphics, no motion. It is a choice for this device and is not part of your backups.</li>
-      <li><strong>Too much light behind the weight?</strong> Turn off <strong>Glow behind today's weight</strong> in Settings &rarr; UI &amp; Performance. The glow and the flash behind the big weight go; the rest of the card stays as it is. Also a choice for this device only. (While Weight lights is on, the box takes the glow's place.)</li>
-      <li><strong>Weight lights.</strong> Today's weight sits in a thin box in the week's colour on the cycle map, the same as the pill above it: yellow in the 10s wave, gold in the 8s, orange in the 5s, red in the 3s, purple for a deload. When the card comes into view, a light runs once round the box while a blue light runs along the TM bar; they leave together and arrive together. Then the box's border lights up a little, brightest in the corner where the light stopped, and the bar shines, then stays lit. Performance mode and Reduce Motion show it lit, without the running lights. Turn it off in Settings &rarr; UI &amp; Performance &rarr; <strong>Weight lights</strong> and the card is as it was before; this device only.</li>
     </ul>
   </div>
   </details>
@@ -6562,7 +6594,7 @@ html.v1859-lights[data-theme="light"]:not(.v1859-plain) #dashboardCard.v18-on b.
   //   D13    an AMRAP entry more than 8 reps over its target is confirmed before it is logged.
   //   D14    after a TM cut, another cut for that lift needs a new workout of it that still shows fatigue;
   //          the per-lift gate (lifts[id].tmCutGate) outlives the 50-entry action log, reloads and export/import.
-  const APP_VERSION = '18.5.9';   // also names the export file, the service-worker cache and packets' meta.appVersion
+  const APP_VERSION = '18.5.10';   // also names the export file, the service-worker cache and packets' meta.appVersion
                                   // (14.0.1 and 14.0.2 = 14.0 with the corrections from Hermes's audit and re-audit of
                                   // 2026-10-16; 14.0 and 14.0.1 were never published)
   // v12: longitudinal coaching tunables
@@ -8775,6 +8807,8 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
       document.documentElement.classList.toggle('v1859-plain', v1859Plain());   // 18.5.9 r2: Card effects off
       document.documentElement.classList.toggle('v1859-noglow', !v1859Glow());   // 18.5.9 r3: Glow behind today's weight off
       document.documentElement.classList.toggle('v1859-lights', v1859LightsOn());   // 18.5.9 r4: Weight lights
+      document.documentElement.classList.toggle('v1859-shine', v1859Shine());   // 18.5.9 r7: Corner shine
+      document.documentElement.classList.toggle('v1859-bright', v1859Bright());   // 18.5.9 r7: High brightness
       if (document.body) document.body.classList.toggle('performance-mode', enabled);
     }catch(_){}
   }
@@ -11625,6 +11659,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     { const fx = document.getElementById('uiCardFx'); if (fx) fx.checked = !v1859Plain(); }   // 18.5.9 r2
     { const g = document.getElementById('uiNumGlow'); if (g) g.checked = v1859Glow(); }   // 18.5.9 r3
     { const wl = document.getElementById('uiWeightLights'); if (wl) wl.checked = v1859LightsOn(); }   // 18.5.9 r4
+    { const cs = document.getElementById('uiLightShine'); if (cs) cs.checked = v1859Shine(); const hb = document.getElementById('uiLightBright'); if (hb) hb.checked = v1859Bright(); }   // 18.5.9 r7
     if (el.uiWakeLock) el.uiWakeLock.checked = state.settings.ui?.wakeLock !== false;
     if (el.uiHaptics) el.uiHaptics.checked = state.settings.ui?.haptics !== false;
     if (el.uiSound) el.uiSound.checked = state.settings.ui?.sound === true;
@@ -16549,6 +16584,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     { const fx = document.getElementById('uiCardFx'); if (fx && fx.checked === v1859Plain()) v1859SetFx(fx.checked); }   // 18.5.9 r2: this device only, not in the saved state
     { const g = document.getElementById('uiNumGlow'); if (g && g.checked !== v1859Glow()) v1859SetGlow(g.checked); }   // 18.5.9 r3: this device only, not in the saved state
     { const wl = document.getElementById('uiWeightLights'); if (wl && wl.checked !== v1859LightsOn()) v1859SetLights(wl.checked); }   // 18.5.9 r4: this device only, not in the saved state
+    { const cs = document.getElementById('uiLightShine'); if (cs && cs.checked !== v1859Shine()) v1859SetShine(cs.checked); const hb = document.getElementById('uiLightBright'); if (hb && hb.checked !== v1859Bright()) v1859SetBright(hb.checked); }   // 18.5.9 r7: this device only, not in the saved state
     state.settings.equipment = {
       barbell: !!el.equipBarbell.checked,
       dumbbell: !!el.equipDumbbell.checked,
@@ -21441,6 +21477,20 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     document.documentElement.classList.toggle('v1859-lights', !!on);
     v1859LightsSync();
   }
+  // 18.5.9 r7: Corner shine (on unless turned off) and High brightness (off unless turned on), both for Weight lights and both
+  // on this device only. With the first off and the second off, the lights are exactly r6's.
+  function v1859Shine(){ if (v1859Shine.v === undefined) v1859Shine.v = v17Ui().shine !== false; return v1859Shine.v; }
+  function v1859SetShine(on){
+    v17SetUi('shine', !!on); v1859Shine.v = !!on;
+    document.documentElement.classList.toggle('v1859-shine', !!on);
+    v1859LightsSync();
+  }
+  function v1859Bright(){ if (v1859Bright.v === undefined) v1859Bright.v = v17Ui().bright === true; return v1859Bright.v; }
+  function v1859SetBright(on){
+    v17SetUi('bright', !!on); v1859Bright.v = !!on;
+    document.documentElement.classList.toggle('v1859-bright', !!on);
+    v1859LightsSync();
+  }
   function v1859LightsRemove(card){   // takes every trace of the lights off the card: the card is as it was
     const S = v1859L();
     if (S.cur && S.ro){ try{ S.ro.unobserve(S.cur.n); }catch(_){} S.seen.delete(S.cur.n); }
@@ -21459,7 +21509,7 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     [card, n].forEach(e => { if (S.ro && !S.seen.has(e)){ S.seen.add(e); S.ro.observe(e); } });   // once each: observing again would report again
     if (!S.fonts && document.fonts && document.fonts.ready){ S.fonts = true; document.fonts.ready.then(() => v1859LightsSync()); }
     const m = card.querySelector('.v1859-m');
-    const key = [span.textContent, n.offsetWidth, n.offsetHeight, card.offsetWidth, card.dataset.phase, card.style.getPropertyValue('--v1859-wc'), m ? m.style.getPropertyValue('--p') : '', !!card.querySelector('.v18-about'), document.documentElement.getAttribute('data-theme') || ''].join('|');
+    const key = [span.textContent, n.offsetWidth, n.offsetHeight, card.offsetWidth, card.dataset.phase, card.style.getPropertyValue('--v1859-wc'), m ? m.style.getPropertyValue('--p') : '', !!card.querySelector('.v18-about'), document.documentElement.getAttribute('data-theme') || '', (v1859Shine() ? 's' : '') + (v1859Bright() ? 'b' : '')].join('|');
     if (!(S.cur && S.cur.n === n && S.cur.key === key && n.querySelector('svg.v1859-lbox'))){ v1859LightsRemove(card); S.cur = v1859LightsBuild(card, n, span, lb, m, key); }
     if (S.cur) S.cur.draw(S.at ? performance.now() - S.at : Infinity);
   }
@@ -21542,6 +21592,24 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     }
     svg.appendChild(cg);
     const boxRun = runner(svg, d, P, true, 'var(--v1859-lc)', 'var(--v1859-hot)', 'v1859l', 32, 'lc');
+    // r7: High brightness lifts the line, the glow, the shine and the TM bar's lit layer; off, every one of these is 0 or 1, so r6's numbers
+    const B = v1859Bright() ? { line:.3, glow:.26, lit:.15, bloom:1.3, size:1.2 } : { line:0, glow:0, lit:0, bloom:1, size:1 };
+    // r7: Corner shine. A soft bloom and a four-point glint on the corner where the light stops. Each is one gradient of many
+    // stops whose opacity falls off smoothly, so no separate shades show. Not built with the switch off.
+    let sh = null;
+    if (v1859Shine()){
+      const df = svg.querySelector('defs'), cx = f2(X + k), cy = f2(Y + k);
+      const grad = (id, N, mix, alpha) => { const rg = mk('radialGradient', { id });
+        for (let i = 0; i <= N; i++){ const x = i / N, st = mk('stop', { offset:x.toFixed(3) }); st.style.stopColor = 'color-mix(in srgb, var(--v1859-lc) ' + Math.round(mix(x)) + '%, var(--v1859-sw))'; st.style.stopOpacity = alpha(x).toFixed(3); rg.appendChild(st); }
+        df.appendChild(rg); };
+      grad('v1859ls', 12, x => 22 + 78 * sm(x / .5), x => .95 * Math.pow(1 - x, 2.4));    // the bloom: near white at the centre, the week's colour by halfway, gone at the edge
+      grad('v1859lx', 10, x => 70 * sm(x / .7), x => Math.pow(1 - x, 2));                 // the glint's rays: white at the centre, feathered to nothing at their tips and sides
+      const g = mk('g', { class:'ls' }), bloom = mk('circle', { r:22, fill:'url(#v1859ls)' }), star = mk('g', {});
+      star.append(mk('ellipse', { rx:19, ry:1.9, fill:'url(#v1859lx)' }), mk('ellipse', { rx:1.9, ry:19, fill:'url(#v1859lx)' }));   // two soft streaks, crossed: no outline to see
+      g.append(bloom, star); svg.appendChild(g);
+      // the running light's head (a glow and a hard white dot) hands over to the bloom as the shine comes up, so the corner is one blended light
+      sh = { g, bloom, star, a:0, hd:svg.querySelector('circle.lc').parentNode, at:'translate(' + cx + ' ' + cy + ') ' };
+    }
     // the TM bar (none on a deload)
     let bar = null;
     if (m){
@@ -21562,19 +21630,28 @@ base.settings.ui = { ...base.settings.ui, ...((parsed.settings||{}).ui||{}) };
     const draw = t => {   // t: ms since the entrance started; Infinity: at rest (lit)
       const rest = !(t < S.end), run = t - S.t0, u = cl(run / S.T), moving = !rest && run > 0 && run < S.T, since = t - S.t0 - S.T, done = rest || run >= S.T;
       const level = rest ? 1 : since <= 0 ? 0 : sm(since / S.lit), lineIn = rest ? 1 : sm((t - S.fade[0]) / (S.fade[1] - S.fade[0]));
-      bx.style.strokeOpacity = (lineIn * (.3 + .16 * level)).toFixed(3); bx.style.fillOpacity = lineIn.toFixed(3);
-      bg.style.strokeOpacity = (.16 * level).toFixed(3); cg.style.opacity = level.toFixed(3);
+      // r7 (Corner shine): the border's flash on arrival, up in 0.09 s and gone by 0.61 s; pk: the shine's flare, up in 0.14 s and settled by 0.7 s
+      const fb = sh && !rest && since > 0 ? (since < 90 ? sm(since / 90) : 1 - sm((since - 90) / 520)) : 0;
+      bx.style.strokeOpacity = Math.min(1, lineIn * (.3 + (.16 + B.line) * level + .54 * fb)).toFixed(3); bx.style.fillOpacity = lineIn.toFixed(3);
+      bg.style.strokeOpacity = Math.min(1, (.16 + B.glow) * level + .62 * fb).toFixed(3); cg.style.opacity = level.toFixed(3);
+      if (sh){
+        const a = rest ? 1 : since <= 0 ? 0 : sm(since / 140), pk = rest || since <= 0 ? 0 : since < 140 ? sm(since / 140) : 1 - sm((since - 140) / 560);
+        sh.g.style.opacity = a.toFixed(3); sh.a = a;
+        sh.bloom.setAttribute('transform', sh.at + 'scale(' + (B.size * (1 + .55 * pk)).toFixed(3) + ')'); sh.bloom.style.opacity = Math.min(1, B.bloom * (.78 + .22 * pk)).toFixed(3);
+        sh.star.setAttribute('transform', sh.at + 'rotate(' + (rest ? 0 : -28 * (1 - sm(since / 700))).toFixed(2) + ') scale(' + (B.size * (1 + .9 * pk)).toFixed(3) + ')'); sh.star.style.opacity = (.9 + .1 * pk).toFixed(3);
+      }
       const fl = !rest && since >= 0 ? Math.exp(-since / S.flare) : 0;
       const sc = moving ? 1 + .45 * sm((u - .85) / .15) : rest ? 1.28 : run <= 0 ? 1 : 1 + .28 * sm(since / 250) + .45 * fl;
       const v = moving ? P / (S.T / 1000) * speed(u) : 0;
       boxRun(done ? P : P * shape(u), 6 + Math.min(v * .34, .26 * P), done ? 1 : sm(run / 80), sc);
+      if (sh && sh.a > 0) sh.hd.style.opacity = (rest ? 0 : 1 - sm((since - 100) / 200)).toFixed(3);   // r7: the head hands over to the shine, under the bloom at its brightest
       if (bar){
         const hr = done ? bar.fw : bar.fw * shape(u), vr = moving ? bar.fw / (S.T / 1000) * speed(u) : 0;
         bar.run(hr, 6 + Math.min(vr * .34, .35 * bar.fw), moving ? sm(run / 80) : (!rest && since >= 0 ? 1 - sm(since / 220) : 0), 1);
         if (rest){ bar.fill.style.removeProperty('transform'); bar.fill.style.removeProperty('opacity'); }
         else if (run < S.T){ bar.fill.style.transform = 'scaleX(' + Math.max(hr / bar.fw, .0001).toFixed(4) + ')'; bar.fill.style.opacity = '.45'; }
         else { bar.fill.style.removeProperty('transform'); bar.fill.style.opacity = (.45 + .55 * level).toFixed(3); }
-        bar.lit.style.opacity = (.85 * level).toFixed(3);
+        bar.lit.style.opacity = ((.85 + B.lit) * level).toFixed(3);
         const s2 = cl(since / S.shine), sh = rest || since <= 0 ? 0 : s2 < .3 ? s2 / .3 : 1 - sm((s2 - .3) / .7);
         bar.flash.style.opacity = (.9 * sh).toFixed(3);
       }
