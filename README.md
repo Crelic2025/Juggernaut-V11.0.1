@@ -1,6 +1,6 @@
 # Juggernaut
 
-Current release: **Juggernaut 18.5.2**. [Release notes](CHANGELOG-Juggernaut-18.5.2.md). Previous release: [18.5.1](CHANGELOG-Juggernaut-18.5.1.md).
+Current release: **[Juggernaut 19.1.0](https://crelic2025.github.io/Juggernaut-V11.0.1/)**. [Release notes](CHANGELOG-Juggernaut-19.1.0.md). Previous release: [19.0.4](https://github.com/Crelic2025/Juggernaut-V11.0.1/commit/adce5c244448974232d2672280a44d45fd6f9c94).
 
 ## Historical release: Juggernaut 2.4.1
 
